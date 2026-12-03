@@ -51,7 +51,22 @@ stack:                     # grouped chips
     items: ["React", "Tailwind CSS"]
 languages:                 # bytes as reported by GitHub (gh api repos/OWNER/REPO/languages); bytes is optional
   - { name: "TypeScript", bytes: 190135 }
-flow: ["Step one", "Step two"]   # the 3-6 step user/data flow
+flow: ["Step one", "Step two"]   # simple 3-6 step flow, shown as a numbered timeline
+```
+
+For a flow with several actors, use `flowlanes` instead of `flow`; it renders as a swimlane diagram (one lane per actor, arrows between steps, `key: true` highlights a decision or check, `from` labels the hand-off into a lane). The component is `layouts/partials/project-flow.html` and works for any project:
+
+```yaml
+flowlanes:
+  - lane: "Builder"
+    note: "Console"
+    steps:
+      - { title: "Design", text: "Short detail" }
+      - { title: "Publish", text: "Immutable version", key: true }
+  - lane: "App"
+    from: "Publishing creates the API"
+    steps:
+      - { title: "Call the API", text: "With a scoped key" }
 ```
 
 Only claim what the repository shows: check the README and code, and keep private repositories un-linked. Put an architecture sketch in the page body.

@@ -1,6 +1,19 @@
-{{ with .Params.flow }}
+{{ if .Params.flowlanes }}
+<section class="block flow-block" aria-labelledby="flow-h">
+  <h2 id="flow-h" class="block-title">How it works</h2>
+  <div class="swim">
+    {{ range $lane := .Params.flowlanes }}
+    {{ with $lane.from }}<div class="swim-link" aria-hidden="true"><span>&darr; {{ . }}</span></div>{{ end }}
+    <div class="swim-lane">
+      <div class="swim-label"><strong>{{ $lane.lane }}</strong>{{ with $lane.note }}<span>{{ . }}</span>{{ end }}</div>
+      <ol class="swim-steps">{{ range $i, $s := $lane.steps }}<li class="swim-step{{ if $s.key }} is-key{{ end }}"><span class="swim-n" aria-hidden="true">{{ add $i 1 }}</span><span class="swim-t">{{ $s.title }}</span>{{ with $s.text }}<span class="swim-d">{{ . }}</span>{{ end }}</li>{{ end }}</ol>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ else }}{{ with .Params.flow }}
 <section class="block flow-block" aria-labelledby="flow-h">
   <h2 id="flow-h" class="block-title">How it works</h2>
   <ol class="timeline">{{ range $i, $s := . }}<li><span class="timeline-num" aria-hidden="true">{{ add $i 1 }}</span><p>{{ $s }}</p></li>{{ end }}</ol>
 </section>
-{{ end }}
+{{ end }}{{ end }}

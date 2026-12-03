@@ -34,20 +34,38 @@ stack:
 languages:
   - { name: "Kotlin" }
   - { name: "JavaScript" }
-flow:
-  - "Create an organization and project"
-  - "Design tables and choose who can do what"
-  - "Review and publish an immutable API version"
-  - "Connect an app, or an AI agent through the MCP kit"
+flowlanes:
+  - lane: "Builder"
+    note: "Console, signed-in session"
+    steps:
+      - { title: "Sign in", text: "Invite-only; email and password" }
+      - { title: "Create organization", text: "Team, members, monthly allowance" }
+      - { title: "Create project", text: "One isolated backend per app" }
+      - { title: "Design tables", text: "Fields, types, search/filter/sort flags" }
+      - { title: "Set access", text: "Operations, owner-only or public rows" }
+      - { title: "Test", text: "Request sandbox on the draft" }
+      - { title: "Review and publish", text: "Immutable version v1, v2 ...", key: true }
+  - lane: "App or AI agent"
+    note: "Scoped connection key"
+    from: "Publishing creates /api/v{n}/{project}/{table}"
+    steps:
+      - { title: "Get a key", text: "Named, scoped, shown once" }
+      - { title: "Read capabilities", text: "Agent calls get_capabilities, or read the OpenAPI file" }
+      - { title: "Call the API", text: "POST with Idempotency-Key, PATCH with If-Match" }
+      - { title: "Access check", text: "Key, version, policy and row rule must all allow it", key: true }
+      - { title: "Response", text: "JSON data, or one error shape" }
+  - lane: "End users"
+    note: "Optional app sign-in"
+    from: "The project turns on app auth"
+    steps:
+      - { title: "Sign in", text: "Email code, or a Firebase ID token" }
+      - { title: "Project user ID", text: "Provider role claims are ignored" }
+      - { title: "Owner-only rows", text: "Each user reaches only their own records" }
 ---
 
 > **Archived (December 2026).** The hosted development instance is offline because of hosting cost. The design lives on here and in the [full write-up](https://md.eknath.dev/posts/software-development/nocoderest-the-small-decisions-that-make-a-backend-usable/).
 
 A small idea shouldn't start with days of backend plumbing. NoCodeREST let a solo maker, a small team or an AI coding agent define tables, choose who can do what, and publish a versioned REST API, with no backend code and no database to run. It was a working prototype built to test the ideas in [Seeing Software Through Abstraction](https://md.eknath.dev/posts/software-development/seeing-software-through-abstraction/).
-
-## The flow
-
-> Sign in → create an organization → create a project → design tables → set access → test → **publish a versioned API** → connect an app or an AI agent
 
 ## The idea in three rules
 
