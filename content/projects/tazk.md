@@ -1,62 +1,63 @@
 ---
 title: "Tazk - Personal Task Management Tool"
 date: 2025-10-09
-description: "A comprehensive personal task management platform with group organization, timers, and detailed task notes"
-tags: ["task-management", "productivity", "timers", "organization", "personal-tools"]
-status: "live"
+description: "A task manager organised into groups and projects, with due dates, assignments, invitations and real-time updates. React and InstantDB, signed in with an email code."
+tags: ["tasks", "productivity", "react", "instantdb", "real-time", "collaboration"]
+status: "archived"
+kind: "Web app"
+period: "2025"
 demo: "https://tazk.eknath.dev"
 website: "https://tazk.eknath.dev"
+source:
+  visibility: "private"
+stack:
+  - group: "Frontend"
+    items: ["React 19", "React Router", "Tailwind CSS", "Heroicons"]
+  - group: "Backend"
+    items: ["InstantDB (real-time database)"]
+  - group: "Auth"
+    items: ["Email + one-time code (magic link)"]
+  - group: "Hosting"
+    items: ["Vercel"]
+languages:
+  - { name: "JavaScript", bytes: 172540 }
+  - { name: "CSS", bytes: 5706 }
+  - { name: "HTML", bytes: 482 }
+flow:
+  - "Sign in with email and a one-time code"
+  - "Create a group for a part of life (work, home, a project)"
+  - "Add tasks with notes, due dates and optional assignees"
+  - "Invite members by email, with owner, admin or member roles"
+  - "Dashboard and My Tasks show what is due and what changed, live"
 ---
 
-A powerful personal task management platform designed to organize and track tasks across all areas of life. From work assignments to home chores, personal projects to event planning, Tazk provides the structure and features needed to stay organized and productive.
+> **Archived (December 2026).** No longer under active development. The source repository is private.
 
-## Problem Statement
+Task management matters whether the task is a work deadline, a household chore or preparing a speech. Tazk keeps those separate in groups, and keeps each task's context (notes, dates, who owns it) attached to it.
 
-Task management is extremely essential for anyone working - whether it's home tasks, work tasks, personal projects, or planning events for speeches. Without proper organization, important tasks get forgotten, deadlines are missed, and productivity suffers.
+## Architecture
 
-## Key Features
+```text
+Browser (React 19 SPA, Create React App tooling, Tailwind)
+ ├── pages: Dashboard · MyTasks · Projects · ProjectDetail · Login
+ ├── components: Create{Group,Project,Task,PersonalTask}Modal · TaskCard
+ │               TaskDetailModal · Invite/Invitation managers
+ ├── contexts/AuthContext
+ └── lib/instant.js ───▶ InstantDB
+                           ├── real-time queries (every open tab stays in sync)
+                           ├── magic-code authentication
+                           └── group/project membership + role permissions
+Deployed on Vercel
+```
 
-- **Group Separations**: Organize tasks into distinct groups (work, home, personal projects, etc.)
-- **Task Timers**: Built-in timers for each task to track time spent and maintain focus
-- **Detailed Notes**: Add comprehensive notes to each task for context and instructions
-- **Personal Organization**: Tailored for individual productivity and task tracking
-- **Multi-Context Support**: Handle everything from daily chores to complex project planning
+## What it does
 
-## Planned Features
+- **Groups and projects** to separate areas of life, with personal tasks that need no group.
+- **Tasks** with notes, due dates, assignments and a detail view; task cards carry per-task timers.
+- **Invitations and roles:** invite people to a group or a project, with owner, admin and member roles.
+- **Live collaboration:** changes appear in every connected session without a refresh.
+- **Dashboard** with personal stats and upcoming deadlines.
 
-- **Community Features**: Share task templates and productivity strategies with others
-- **Collaboration Tools**: Work on shared tasks and projects with team members
-- **Advanced Analytics**: Track productivity patterns and time management insights
+## Notes
 
-## Use Cases
-
-### Work Tasks
-- Project deadlines and milestones
-- Meeting preparations and follow-ups
-- Daily work assignments and priorities
-
-### Home Management
-- Household chores and maintenance
-- Family event planning and coordination
-- Personal errands and appointments
-
-### Personal Projects
-- Side project development and tracking
-- Learning goals and skill development
-- Creative projects and hobbies
-
-### Event Planning
-- Speech preparation and practice sessions
-- Event coordination and logistics
-- Timeline management for special occasions
-
-## Why Tazk is Essential
-
-Task management is fundamental to productivity and success in any area of life. Tazk provides the structure needed to:
-- Never forget important tasks or deadlines
-- Track time spent on different activities
-- Maintain context with detailed task notes
-- Organize tasks by life areas for better focus
-- Plan and execute complex events and projects
-
-This tool has become extremely useful for maintaining organization across all aspects of personal and professional life, ensuring nothing falls through the cracks.
+The original idea was a single-person tool, and collaboration was listed as a future feature. The code has since grown group and project invitations and shared tasks, so this page now describes what is actually built. Shared templates and deeper analytics remain ideas.

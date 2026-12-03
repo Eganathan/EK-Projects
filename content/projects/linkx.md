@@ -1,52 +1,72 @@
 ---
 title: "LinkX - Organized Link Management Platform"
 date: 2025-10-09
-description: "A comprehensive link management platform with nested folders, privacy controls, and community features"
-tags: ["node.js", "instantdb", "link-management", "organization", "community"]
-status: "live"
+description: "A personal link library with nested folders, tags, search and folder-level public sharing, so good links survive past a 24-hour story. React, TypeScript and InstantDB."
+tags: ["links", "bookmarks", "react", "typescript", "instantdb", "sharing"]
+status: "archived"
+kind: "Web app"
+period: "2025 – 2026"
 demo: "https://linkx.eknath.dev"
 website: "https://linkx.eknath.dev"
+source:
+  visibility: "private"
+  note: "An earlier prototype, linky, is public (Zoho Catalyst)."
+stack:
+  - group: "Frontend"
+    items: ["React", "TypeScript", "Vite", "Tailwind CSS"]
+  - group: "Backend"
+    items: ["InstantDB (real-time database + auth)"]
+  - group: "Auth"
+    items: ["Email sign-in"]
+  - group: "Hosting"
+    items: ["Vercel (SPA rewrite)"]
+languages:
+  - { name: "TypeScript", bytes: 190135 }
+  - { name: "HTML", bytes: 4377 }
+  - { name: "JavaScript", bytes: 1902 }
+  - { name: "CSS", bytes: 1881 }
+flow:
+  - "Sign in with your email"
+  - "Save a link into a nested folder, add tags and a description"
+  - "Search across titles, descriptions, tags and URLs"
+  - "Mark a folder public to share everything inside it"
+  - "Visitors open your public profile or a shared folder, read-only"
 ---
 
-A powerful link management platform designed to solve the common problem of losing incredible playlists and resources shared on social media platforms. Instead of manually searching through notes or keep apps after links vanish from WhatsApp stories or other temporary sharing platforms, LinkX provides a permanent, organized solution.
+> **Archived (December 2026).** No longer under active development. The source repository is private.
 
-## Problem Statement
+The problem is small and very familiar: someone shares a great playlist or resource in a story, it disappears after 24 hours, and you end up digging through notes apps to find it. LinkX is a permanent, organized home for those links.
 
-The frustration of discovering amazing playlists, articles, and resources online, sharing them temporarily through social media stories, only to lose them after 24 hours and having to manually hunt through various note-taking apps to find them again.
+## Architecture
 
-## Key Features
+```text
+Browser (React + TypeScript SPA, built with Vite, served by Vercel)
+ ├── Owner area
+ │    ├── FolderTree · FolderBreadcrumbs · FolderContentsView
+ │    ├── AddLinkForm · AddFolderForm · ConfirmDialog
+ │    └── ShareDialog · ShareFolderDialog
+ ├── Public area (read-only)
+ │    └── PublicProfile · PublicFolderTree · PublicLinkList · SharedFolder
+ ├── Hooks / context: useAuth · useAppState · useDemoMode · ThemeContext
+ └── lib/instant.ts ───▶ InstantDB (real-time queries, auth, permissions)
+                              └── instant.perms.ts: owner-only writes,
+                                  public read for folders marked public
+```
 
-- **Nested Folder Organization**: Create multiple levels of folders to categorize links hierarchically
-- **Privacy Controls**: Choose which links to share publicly and which to keep private
-- **Folder Privacy Settings**: Control visibility at the folder level
-- **Community Features**: Discover and share curated link collections with others
-- **Persistent Storage**: Never lose your valuable links again
-- **Organized Structure**: Say goodbye to chaotic bookmark lists
+There is no custom server. InstantDB's permission rules are the security boundary: only the owner can create, edit or delete, and anyone can read a folder that is marked public.
 
-## Technologies Used
+## What it does
 
-- **Node.js**: Backend runtime for server-side logic
-- **InstantDB**: Real-time database for seamless data synchronization
-- **Modern Web Standards**: Built with performance and user experience in mind
+- **Nested folders** with breadcrumbs, for example Tech › Web Development › React.
+- **Links with descriptions and tags**, plus full search over titles, descriptions, tags and URLs.
+- **Folder-level sharing:** one switch makes a folder and everything in it public. Individual link visibility inside a shared folder is a planned refinement.
+- **Public profile** that showcases your shared collections.
+- **Demo mode and theming:** try it with sample data, and switch light and dark.
 
-## Features in Detail
+## Ideas not built yet
 
-### Organization System
-- Create unlimited nested folders for perfect categorization
-- Drag and drop interface for easy link management
-- Bulk operations for efficient organization
-- Search and filter capabilities across all stored links
+Community discovery (browsing other people's collections, following curators) was part of the original vision. It is not in the current code, so I am listing it as an idea, not a feature.
 
-### Privacy & Sharing
-- Individual link privacy settings
-- Folder-level privacy controls
-- Share curated collections with friends or the community
-- Keep personal links completely private
+## History
 
-### Community Features
-- Discover popular link collections from other users
-- Follow users with great curation taste
-- Community recommendations based on your interests
-- Collaborative folder sharing options
-
-This platform transforms the way you manage and share digital resources, ensuring that valuable content is never lost in the 24-hour cycle of social media stories.
+LinkX grew out of [linky](https://github.com/Eganathan/linky), an earlier personal bookmark space built on Zoho Catalyst with a JavaScript front end. LinkX replaces that server-side function with InstantDB, so there is no custom backend to run.

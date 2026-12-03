@@ -1,43 +1,71 @@
 ---
 title: "Jots - Alternative to Google Keep"
 date: 2025-10-09
-description: "A note-taking application developed as an alternative to Google Keep, built using Zoho Catalyst to explore its capabilities"
-tags: ["javascript", "zoho-catalyst", "notes", "productivity"]
-status: "live"
-demo: "https://jots.eknath.dev"
-website: "https://jots.eknath.dev"
+description: "A Google Keep-style notes app built to test Zoho Catalyst as a backend: a Java REST function, a plain HTML/JS client and a small shell CLI. Archived."
+tags: ["notes", "rest-api", "zoho-catalyst", "java", "serverless", "experiment"]
+status: "archived"
+kind: "Web app + REST API (experiment)"
+period: "2024 – 2025"
+github: "https://github.com/Eganathan/jot-catalyst-app"
+source:
+  visibility: "public"
+  url: "https://github.com/Eganathan/jot-catalyst-app"
+  note: "An earlier native Android version (Kotlin, Compose) is archived at JOT-Notes-and-more."
+stack:
+  - group: "Client"
+    items: ["HTML", "CSS", "Vanilla JavaScript"]
+  - group: "Backend"
+    items: ["Java function (Catalyst)", "REST endpoints"]
+  - group: "Platform"
+    items: ["Zoho Catalyst (serverless functions + hosting)", "Catalyst Data Store (ZCQL, `notes` table)"]
+  - group: "Tooling"
+    items: ["Shell CLI (jot_cli)"]
+languages:
+  - { name: "Java", bytes: 41969 }
+  - { name: "HTML", bytes: 21851 }
+  - { name: "JavaScript", bytes: 14481 }
+  - { name: "Shell", bytes: 5520 }
+  - { name: "CSS", bytes: 5332 }
+flow:
+  - "Browser client calls the Jot REST API on Catalyst"
+  - "The Java function validates the request and reads or writes the note"
+  - "Notes return as JSON with id, title, note and timestamps"
+  - "The same API is usable from the shell CLI for scripting"
 ---
 
-An alternative note-taking application to Google Keep, developed to test and explore the strengths and weaknesses of Zoho Catalyst as a backend platform. While the project served its purpose as a learning experience, active development has been discontinued.
+> **Archived (December 2026).** The experiment is finished and the hosted app is offline. The source stays public on GitHub.
 
-## Project Overview
+Jots was an experiment, not a product. I wanted to learn where Zoho Catalyst is strong and where it hurts as a backend, and a notes app is the smallest thing that still needs real CRUD, listing and search.
 
-Jots was created as an experimental project to evaluate Zoho Catalyst's capabilities as a backend-as-a-service platform. The application provides core note-taking functionality similar to Google Keep, allowing users to create, organize, and manage their notes efficiently.
+## Architecture
 
-## Key Features
+```text
+Client (client/)                       Catalyst serverless
+ index.html · home.html · collections.html        │
+ main.js  ───────── HTTPS / JSON ───────▶  JotServerApp (Java function)
+                                            ├─ JotServerApp      routing
+                                            ├─ BaseService       single-note CRUD
+                                            ├─ BulkBaseService   list / bulk
+                                            ├─ JotDTO · JotException
+                                            └─ Catalyst Data Store: `notes` table via ZCQL / ZCRowObject
+jot_cli/jot_cli.sh ───────────────────────▶ same REST API
+```
 
-- **Note Creation & Management**: Create, edit, and delete notes with ease
-- **Organization Tools**: Categorize and organize notes for better productivity
-- **Clean Interface**: Simple, intuitive design focused on usability
-- **Cloud Sync**: Backend powered by Zoho Catalyst for data persistence
-- **Responsive Design**: Works across different devices and screen sizes
+## The API
 
-## Technologies Used
+A small, regular REST surface under `/server/JotServerApp/jots`:
 
-- **Frontend**: JavaScript, HTML5, CSS3
-- **Backend**: Zoho Catalyst
-- **Hosting**: Custom domain deployment
+| Operation | Shape |
+| --- | --- |
+| Create / update | JSON body `{ "jot": { "title": "...", "note": "..." } }` |
+| Get one | `GET .../jots/{id}` returns `{ "data": { "jot": { id, title, note, created_time, modified_time } }, "status": "success" }` |
+| Delete | `DELETE .../jots/{id}` |
+| List | `GET .../jots` returns notes newest-modified first, paginated (`page`, `per_page`, `has_more`) |
 
-## Project Status
+## What it was for
 
-While Jots remains live and functional at [jots.eknath.dev](https://jots.eknath.dev), active development has been discontinued. The project successfully served its primary purpose of evaluating Zoho Catalyst's platform capabilities and identifying its strengths and limitations for backend development.
+Jots was the smallest app that still needs real CRUD, listing and a REST contract, which made it a fair test of Catalyst's serverless Java functions plus a static client. The routing, validation, DTOs and error handling were all hand-written, which is the same plumbing I later tried to remove with [NoCodeREST](/projects/nocoderest/).
 
-## Learning Outcomes
+## Status
 
-This project provided valuable insights into:
-- Zoho Catalyst's development workflow and tooling
-- Backend-as-a-service platform limitations and benefits
-- Alternative approaches to traditional backend development
-- Rapid prototyping and MVP development strategies
-
-The experience gained from building Jots has informed subsequent technology choices and architectural decisions in other projects.
+Development stopped once the experiment had answered its question, and the hosted app is now offline. The earlier native Android app, [JOT-Notes-and-more](https://github.com/Eganathan/JOT-Notes-and-more) (Kotlin, Jetpack Compose, Room, Hilt, offline-first), is archived.

@@ -5,39 +5,47 @@ description: "A basic simple Python application that was developed for solving a
 tags: ["python", "tkinter", "tools", "pre-gpt-era"]
 status: "archived"
 github: "https://github.com/Eganathan/Tanto-Srima-Cashier-Tool"
+kind: "Desktop tool"
+period: "2018"
+source:
+  visibility: "public"
+  url: "https://github.com/Eganathan/Tanto-Srima-Cashier-Tool"
+stack:
+  - group: "Language"
+    items: ["Python"]
+  - group: "UI"
+    items: ["Tkinter"]
+languages:
+  - { name: "Python", bytes: 5723 }
+flow:
+  - "Cashier enters the bill"
+  - "Picks the customer type: resident, volunteer or outsider"
+  - "Tool applies the matching discount or tax rule"
+  - "Shows the final amount to charge"
 ---
+In 2018 I was working in a restaurant in Auroville, where the price a guest paid depended on who they were: residents got a discount, volunteers got a smaller one, and outsiders paid extra tax. Doing that arithmetic by hand during a rush was slow and error-prone, so I wrote a small Python tool for the cashier.
 
-This is a basic simple Python application that was developed by me for solving a problem that I was facing while working at a restaurant at Auroville. The restaurant had different discounts for different type of people like residents have -20%, Volunteers have -10% and outsiders have +5% Tax. I built this application to solve a real world problem.
+## Architecture
 
-## The Problem
+```text
+Single Python file (Tkinter GUI, no dependencies beyond the standard library)
+ ├── Price entry field ── Enter / buttons ──▶ add or subtract from a running bill
+ ├── Calculate ──▶ shows two results from the same total
+ │                   • total with 5% tax        (the outsider price)
+ │                   • total less 20%           (the resident price)
+ ├── Running "today's sale" total across bills
+ ├── Reset for the next customer
+ └── Keyboard shortcuts window (add, subtract and calculate without the mouse)
+```
 
-Working at a restaurant in Auroville, I encountered a daily challenge with the cashier system. The restaurant had a complex pricing structure with different rates for different groups:
+## What it does
 
-- **Residents**: 20% discount
-- **Volunteers**: 10% discount  
-- **Outsiders**: 5% tax added
+- Add item prices one at a time and subtract mistakes, watching the running total.
+- Press Calculate to see both the taxed and the discounted totals at once, so the cashier reads out whichever applies.
+- Keeps a running total of the day's sales and resets cleanly between customers.
+- Works from the keyboard, which matters when a queue is waiting.
 
-Manual calculations were time-consuming and error-prone, especially during busy periods. This created bottlenecks and frustrated both staff and customers.
+## Honest notes
 
-## The Solution
-
-I developed this Python application using TkInter for the GUI to automate the cashier calculations. This shows my solution-oriented mentality in solving real-life problems with technology.
-
-## Key Features
-
-- **Simple GUI**: Built with Python's TkInter module for easy use by restaurant staff
-- **Automated Calculations**: Eliminates manual calculation errors
-- **Multiple Customer Types**: Supports residents, volunteers, and outsiders with their respective pricing
-- **Real-World Tested**: Actually used in a working restaurant environment
-
-## Technology Stack
-
-- **Python 3**: Core programming language
-- **TkInter**: GUI framework for the user interface
-- **Desktop Application**: Standalone tool that runs locally
-
-## Impact
-
-This tool streamlined the cashier process at the restaurant, reducing calculation time and eliminating pricing errors. It demonstrated how simple technology solutions can solve immediate real-world problems effectively.
-
-This project represents my early approach to identifying pain points in daily operations and creating practical software solutions to address them - a philosophy I continue to apply in my development work today.
+- The README describes three rules (residents -20%, volunteers -10%, outsiders +5%). The code in the repository implements the 20% and 5% cases; the volunteer rate is not in this beta.
+- It is a single-file beta and was never packaged beyond an `.ico` and a script. It was built before AI assistants existed, which is part of why I kept it: it is a plain example of solving a real problem with a few hours and a standard library.

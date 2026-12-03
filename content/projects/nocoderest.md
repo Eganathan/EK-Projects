@@ -17,6 +17,28 @@ actions:
   - label: "Why Write Backends From Scratch?"
     url: "https://md.eknath.dev/posts/software-development/why-are-we-still-writing-backends-from-scratch/"
     external: true
+kind: "Platform prototype (archived)"
+period: "Oct – Dec 2026"
+source:
+  visibility: "private"
+  note: "Design docs, OpenAPI contract and agent skill are archived on this site."
+stack:
+  - group: "Backend"
+    items: ["Kotlin", "Ktor", "Gradle"]
+  - group: "Console"
+    items: ["React", "Vite"]
+  - group: "Agents"
+    items: ["Node.js MCP server", "SKILL.md"]
+  - group: "Platform"
+    items: ["Zoho Catalyst AppSail", "Catalyst NoSQL", "Firebase Admin (app auth)"]
+languages:
+  - { name: "Kotlin" }
+  - { name: "JavaScript" }
+flow:
+  - "Create an organization and project"
+  - "Design tables and choose who can do what"
+  - "Review and publish an immutable API version"
+  - "Connect an app, or an AI agent through the MCP kit"
 ---
 
 > **Archived (December 2026).** The hosted development instance is offline because of hosting cost. The design lives on here and in the [full write-up](https://md.eknath.dev/posts/software-development/nocoderest-the-small-decisions-that-make-a-backend-usable/).

@@ -1,0 +1,18 @@
+{{- /* Stacked language bar from `languages: [{name, bytes}]` (bytes as reported by GitHub). Pass the page as context; pass a dict with "page" and "legend" to show the legend. */ -}}
+{{- $page := . -}}{{- $legend := false -}}
+{{- if reflect.IsMap . -}}{{- $page = .page -}}{{- $legend = .legend -}}{{- end -}}
+{{- $langs := $page.Params.languages | default slice -}}
+{{- $total := 0 -}}
+{{- range $langs }}{{ with .bytes }}{{ $total = add $total . }}{{ end }}{{ end -}}
+{{- if gt $total 0 -}}
+<div class="lang-bar-wrap">
+  <div class="lang-bar" role="img" aria-label="Languages: {{ range $i, $l := $langs }}{{ if $l.bytes }}{{ if $i }}, {{ end }}{{ $l.name }} {{ printf "%.0f" (div (mul 100.0 $l.bytes) $total) }}%{{ end }}{{ end }}">
+    {{- range $i, $l := $langs }}{{ if $l.bytes }}<span class="lang-seg lang-c{{ mod $i 5 }}" style="{{ printf "width:%.2f%%" (div (mul 100.0 $l.bytes) $total) | safeCSS }}"></span>{{ end }}{{ end -}}
+  </div>
+  {{- if $legend }}
+  <ul class="lang-legend">{{ range $i, $l := $langs }}<li><span class="lang-dot lang-c{{ mod $i 5 }}" aria-hidden="true"></span>{{ $l.name }}{{ if $l.bytes }} <span class="lang-pct">{{ printf "%.0f" (div (mul 100.0 $l.bytes) $total) }}%</span>{{ end }}</li>{{ end }}</ul>
+  {{- end }}
+</div>
+{{- else if $legend }}
+{{- with $langs }}<ul class="lang-legend">{{ range $i, $l := . }}<li><span class="lang-dot lang-c{{ mod $i 5 }}" aria-hidden="true"></span>{{ $l.name }}</li>{{ end }}</ul>{{ end }}
+{{- end -}}

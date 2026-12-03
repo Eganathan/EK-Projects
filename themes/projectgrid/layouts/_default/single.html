@@ -9,6 +9,7 @@
     {{ end }}
     {{ range .Params.actions }}{{ if not (in $seen .url) }}<a class="action-link" href="{{ .url }}" {{ if .external }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}{{ if .external }} ↗<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>{{ $seen = $seen | append .url }}{{ end }}{{ end }}
   </div></header>
+  {{ partial "project-facts.html" . }}
   <div class="article-layout"><div class="article-body panel prose">{{ .Content }}</div>{{ if gt (len .Fragments.Headings) 0 }}<details class="toc" open><summary>In this project</summary>{{ .TableOfContents }}</details>{{ end }}</div>
 </article>
 {{ end }}

@@ -1,63 +1,69 @@
 ---
 title: "QuickRef - Developer Cheatsheets"
 date: 2024-10-10
-description: "A comprehensive collection of programming language and tool cheatsheets for developers"
-tags: ["documentation", "reference", "hugo", "web", "tools"]
-status: "in-progress"
-github: "https://github.com/Eganathan/quickRef"
+description: "Fast, searchable developer cheatsheets across programming, tools, math and AI, written in Markdown and built with Hugo. Code-copy buttons, outlines and print styles; works without JavaScript."
+tags: ["cheatsheets", "documentation", "hugo", "markdown", "reference", "developer-tools"]
+status: "archived"
+kind: "Static reference site"
+period: "2024 – present"
+github: "https://github.com/Eganathan/EK-quickRef"
 website: "https://qref.eknath.dev"
+source:
+  visibility: "public"
+  url: "https://github.com/Eganathan/EK-quickRef"
+stack:
+  - group: "Generator"
+    items: ["Hugo", "Custom quickref theme"]
+  - group: "Content"
+    items: ["Markdown with front matter"]
+  - group: "Frontend"
+    items: ["Vanilla JavaScript (search, copy)", "CSS (responsive + print)"]
+  - group: "Hosting"
+    items: ["GitHub Actions to a static host"]
+languages:
+  - { name: "Markdown" }
+  - { name: "Hugo templates" }
+  - { name: "JavaScript" }
+  - { name: "CSS" }
 actions:
   - label: "Browse Cheatsheets"
     url: "https://qref.eknath.dev"
-    type: "website"
-    icon: "📖"
     external: true
+flow:
+  - "Write a reference as Markdown in a collection folder"
+  - "Front matter (title, description, categories, tags) drives listing and search"
+  - "Hugo builds collection, tag and reference pages"
+  - "A workflow publishes the static site"
+  - "Readers search with / and copy code with one click"
 ---
 
-A curated collection of quick reference guides and cheatsheets for programming languages, tools, and technologies that developers use daily.
+> **Archived (December 2026).** The site is no longer under active development; the source stays public on GitHub.
 
-## What's Included
+Every developer keeps a pile of "how did that command go again" notes. QuickRef is mine, turned into something fast enough to actually reach for mid-task.
 
-### Programming Languages
-- **Python**: Syntax, data structures, common libraries
-- **JavaScript**: ES6+ features, DOM manipulation, async programming
-- **Java**: Core concepts, collections, streams
-- **Go**: Syntax, concurrency, standard library
-- **C/C++**: Memory management, pointers, STL
-- **Kotlin**: Modern JVM language features
+## Architecture
 
-### Development Tools
-- **Git**: Version control commands and workflows
-- **Vim**: Text editor commands and shortcuts
-- **Tmux**: Terminal multiplexer usage
-- **curl**: HTTP client for API testing
-- **grep/ripgrep**: Text search and pattern matching
-- **jq**: JSON processing and manipulation
+```text
+content/<collection>/<reference>.md     5 collections: ai · links · math · programming · tools
+        │  front matter: title, description, categories, tags
+        ▼
+Hugo + quickref theme ──▶ home (grouped by collection) · collection pages · tag pages
+        │                  reference page: outline, code-copy buttons, responsive tables, print styles
+        ▼
+GitHub Actions ──▶ static site at qref.eknath.dev
+```
 
-### System Tools
-- **Bash**: Shell scripting and command line
-- **Regex**: Pattern matching across different engines
-- **ADB**: Android Debug Bridge commands
-- **Podman**: Container management
+## Reader experience
 
-## Features
+- **Search** matches titles, descriptions and tags; press `/` to focus it.
+- **Collection and tag pages** work without JavaScript.
+- **Reference pages** have an outline, copy buttons on code blocks, tables that stay readable on small screens, and print styles.
+- **Shared look:** header, footer and design tokens come from the same shared theme as the other eknath.dev sites.
 
-- **Fast Search**: Quickly find the information you need
-- **Clean Layout**: Easy-to-scan format for quick reference
-- **Syntax Highlighting**: Code examples with proper highlighting
-- **Organized Structure**: Logical grouping of related information
-- **Mobile Friendly**: Accessible on all devices
+## Writing a reference
 
-## Built With Hugo
+Drop a Markdown file into `content/<collection>/`, fill in the front matter, set `draft: false`, and push. The repository's `how-to-write.md` holds the content conventions.
 
-This project showcases the power of Hugo static site generator:
+## Honest note
 
-- **Fast Generation**: Lightning-fast site builds
-- **Markdown Content**: Easy content creation and maintenance
-- **Custom Theme**: Tailored design for technical documentation
-- **SEO Optimized**: Proper meta tags and structure
-- **Responsive Design**: Works on all screen sizes
-
-## Contributing
-
-The cheatsheets are community-driven and contributions are welcome. Each reference is carefully curated to include the most commonly used and practical information while maintaining brevity.
+The technical examples are existing reference material and have not all been re-verified recently, so treat a command as a starting point and check the tool's own docs for anything destructive.

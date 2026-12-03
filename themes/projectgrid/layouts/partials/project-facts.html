@@ -1,0 +1,39 @@
+{{- $p := . -}}
+{{- $hasFacts := or $p.Params.kind $p.Params.period $p.Params.stack $p.Params.languages $p.Params.source $p.Params.flow -}}
+{{- if $hasFacts }}
+<section class="project-facts" aria-label="Project at a glance">
+  <div class="facts-grid">
+    <div class="fact-card panel">
+      <h2 class="fact-title">At a glance</h2>
+      <dl class="fact-list">
+        {{ with $p.Params.kind }}<div><dt>Type</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{ with $p.Params.status }}<div><dt>Status</dt><dd>{{ partial "status-label.html" . }}</dd></div>{{ end }}
+        {{ with $p.Params.period }}<div><dt>Period</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{ with $p.Params.source }}<div><dt>Source</dt><dd>
+          {{ if and (eq .visibility "public") .url }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Public repository ↗<span class="sr-only"> (opens in a new tab)</span></a>{{ else if eq .visibility "private" }}Private repository{{ else }}{{ .note | default "No repository" }}{{ end }}
+          {{ with .note }}{{ if or (eq $p.Params.source.visibility "public") (eq $p.Params.source.visibility "private") }}<span class="fact-note">{{ . }}</span>{{ end }}{{ end }}
+        </dd></div>{{ end }}
+      </dl>
+    </div>
+    {{ with $p.Params.stack }}
+    <div class="fact-card panel">
+      <h2 class="fact-title">Stack</h2>
+      <dl class="stack-list">{{ range . }}<div><dt>{{ .group }}</dt><dd>{{ range .items }}<span class="stack-chip">{{ . }}</span>{{ end }}</dd></div>{{ end }}</dl>
+    </div>
+    {{ end }}
+    {{ if $p.Params.languages }}
+    <div class="fact-card panel">
+      <h2 class="fact-title">Languages</h2>
+      {{ partial "language-bar.html" (dict "page" $p "legend" true) }}
+      {{ if (index $p.Params.languages 0).bytes }}<p class="fact-note">Share of code by size, from the GitHub repository.</p>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+  {{ with $p.Params.flow }}
+  <div class="flow panel">
+    <h2 class="fact-title">How it flows</h2>
+    <ol class="flow-steps">{{ range $i, $s := . }}<li><span class="flow-num" aria-hidden="true">{{ add $i 1 }}</span><span class="flow-text">{{ $s }}</span></li>{{ end }}</ol>
+  </div>
+  {{ end }}
+</section>
+{{- end }}

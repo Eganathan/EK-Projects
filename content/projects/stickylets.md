@@ -1,72 +1,62 @@
 ---
 title: "Stickylets - Java Swing Sticky Notes App"
 date: 2025-10-09
-description: "A desktop sticky notes application built with Java Swing and MySQL, featuring search functionality and markdown parsing"
-tags: ["java", "swing", "mysql", "jdbc", "desktop", "markdown"]
-status: "completed"
+description: "A desktop sticky-notes app built from scratch with Java Swing and MySQL: a window per note, rich-text basics, search, a-z sort and a recycle bin with restore."
+tags: ["java", "swing", "mysql", "jdbc", "desktop", "notes"]
+status: "archived"
+kind: "Desktop app"
+period: "2021"
+github: "https://github.com/Eganathan/Stickylets"
+source:
+  visibility: "public"
+  url: "https://github.com/Eganathan/Stickylets"
+  note: "Archived. Demo video linked in the repository README."
+stack:
+  - group: "Language"
+    items: ["Java"]
+  - group: "UI"
+    items: ["Java Swing"]
+  - group: "Data"
+    items: ["MySQL", "JDBC"]
+languages:
+  - { name: "Java", bytes: 39322 }
+flow:
+  - "Create a sticky note window on the desktop"
+  - "Notes are saved to a local MySQL database over JDBC"
+  - "Format with bold, italic and upper-case; search and sort the list"
+  - "Deleting sends a note to the recycle bin, where it can be restored"
 ---
 
-A desktop sticky notes application inspired by Windows sticky notes, built entirely with Java Swing and MySQL. This project represents a significant personal milestone - the first truly fulfilling application built from scratch during the pre-AI era.
+> **Archived.** The repository is archived on GitHub.
 
-## Project Overview
+A desktop sticky-notes app inspired by the Windows one, written from scratch in Java: notes live in a MySQL database, each note opens in its own small window, and deleted notes go to a recycle bin before they are gone. It was the first application I built that felt truly fulfilling, back in the pre-AI era, when the whole job was connecting a database to a user interface by hand.
 
-Stickylets was developed as a desktop alternative to Windows sticky notes, providing enhanced functionality and persistent storage. The application demonstrates core software engineering principles using traditional Java technologies and database connectivity.
+## Architecture
 
-## Key Features
+```text
+Stickylets.java            entry point
+ ├── Notes.java            main window (Swing JFrame)
+ │     list of notes · search field · a-z sort · New Note · Recycle
+ ├── Leafs.java            one window per note (JTextPane + StyledDocument)
+ │     Bold · Italic · UPPERCASE buttons
+ ├── DisabledNote.java     a trashed note, with Restore and Delete
+ ├── TextChangeTemp.java / AttributeSaver.java   small callbacks and holders
+ └── DB.java ── JDBC ──▶ MySQL (notes table, an `intrash` flag for the recycle bin)
+```
 
-- **Sticky Notes Interface**: Desktop sticky notes similar to Windows built-in app
-- **Persistent Storage**: MySQL database for reliable note storage and retrieval
-- **Search Functionality**: Find notes quickly with integrated search capabilities
-- **Markdown Support**: Simple markdown parser and handler for rich text formatting
-- **JDBC Integration**: Direct database connectivity using Java Database Connectivity
-- **Desktop Native**: Built with Java Swing for native desktop experience
+## What it does
 
-## Technologies Used
+- **Notes in their own windows:** create a note, type in it, close it; the main window lists everything.
+- **Rich text basics:** bold, italic and upper-case formatting, using Swing's styled document support.
+- **Search and sort:** filter the list from a search field and sort it a-z.
+- **Recycle bin:** deleting moves a note to the bin (a flag in the database); from there you can restore it or delete it for good.
+- **Real persistence:** notes are stored in MySQL through plain JDBC queries.
 
-- **Language**: Java
-- **GUI Framework**: Java Swing
-- **Database**: MySQL
-- **Connectivity**: JDBC (Java Database Connectivity)
-- **Text Processing**: Custom markdown parser implementation
+## Honest notes
 
-## Technical Implementation
+- It was a learning project. The database connection is hard-coded to a local MySQL instance, and the SQL is built by string concatenation, which I would not do today (use prepared statements).
+- The repository is archived and has a demo video linked in its README.
 
-### Database Integration
-- Direct JDBC connections for database operations
-- Custom SQL queries for CRUD operations
-- Efficient data retrieval and storage mechanisms
+## Why it matters to me
 
-### User Interface
-- Java Swing components for native desktop feel
-- Custom UI elements mimicking sticky note appearance
-- Responsive layout management
-
-### Markdown Processing
-- Built-in markdown parser for text formatting
-- Support for common markdown syntax
-- Real-time preview and rendering
-
-## Personal Significance
-
-This project holds special significance as the first application that felt truly fulfilling to build. Developed during the pre-AI era, it represents pure problem-solving and programming fundamentals - connecting databases, building user interfaces, and implementing features from scratch using core Java technologies.
-
-## Learning Outcomes
-
-Building Stickylets provided foundational experience in:
-- Desktop application development with Java Swing
-- Database design and JDBC connectivity
-- Text parsing and processing algorithms
-- Event-driven programming patterns
-- Software architecture and design decisions
-
-The project established core programming confidence and demonstrated the satisfaction of building complete, functional software solutions.
-
-## GitHub Repository
-
-View the complete source code: [https://github.com/Eganathan/Stickylets](https://github.com/Eganathan/Stickylets)
-
-## Demo Video
-
-Watch the application in action:
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/90IZfENum-s" title="Stickylets Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+It taught the fundamentals that every later project rests on: modelling data, wiring a UI to storage, and handling the awkward edges such as deleting, restoring and searching.

@@ -1,58 +1,73 @@
 ---
 title: "Dhanika - Personal Budget Tracker"
 date: 2025-08-09
-description: "A simple yet powerful budget tracking application with interactive charts and expense categorization"
-tags: ["javascript", "html", "css", "finance","pwa"]
-status: "live"
-demo: "https://dhanika.eknath.dev"
-website: "https://dhanika.eknath.dev"
+description: "A privacy-first budget tracker that runs entirely in the browser: log income and expenses, tag them, and see where the money goes in interactive charts. Also built as a Kotlin Multiplatform app and a cloud-backed Next.js variant."
+tags: ["budget", "finance", "privacy", "web-app", "chart-js", "kotlin-multiplatform"]
+status: "archived"
+kind: "Web app (client-side only)"
+period: "2025 – 2026"
+github: "https://github.com/Eganathan/Dhanika"
+source:
+  visibility: "public"
+  url: "https://github.com/Eganathan/Dhanika"
+  note: "Related builds: Dhanika-CMP (public), DhanikaPlus (private)."
+stack:
+  - group: "Frontend"
+    items: ["Vanilla JavaScript (ES6+)", "Bootstrap 5", "Chart.js"]
+  - group: "Data"
+    items: ["LocalStorage", "Web Crypto (AES-256-GCM backups)"]
+  - group: "Hosting"
+    items: ["GitHub Pages", "Custom domain"]
+languages:
+  - { name: "JavaScript", bytes: 34994 }
+  - { name: "CSS", bytes: 15236 }
+  - { name: "HTML", bytes: 7682 }
+flow:
+  - "Add a transaction: income or expense, amount, category, date, tags"
+  - "Saved to LocalStorage in your browser, nothing is sent anywhere"
+  - "Home dashboard redraws the charts and summaries instantly"
+  - "Search, filter, edit or bulk-delete on the Transactions page"
+  - "Export an encrypted backup when you want to move or keep your data"
 ---
 
-A lightweight, client-side budget tracking application that helps you monitor your income, expenses, and financial goals without compromising your privacy, i was using online sheets though they are nice some of my friends found it hard to visualize their financial picture, this tool is build for me and them to help us visualize how we are utilizing the amount, figure out what is draining the budget and whats not etc.
+> **Archived (December 2026).** No longer maintained, and its hosted site is offline. The source stays public on GitHub.
 
-## Key Features
+I was tracking money in online sheets, and some friends found it hard to *see* where theirs was going. Dhanika is the tool I built for us: enter transactions quickly, and the charts answer "what is draining the budget and what is not".
 
-- **Privacy First**: All data stays local in your browser - no server-side storage
-- **Interactive Charts**: Visual representation of your spending patterns
-- **Category Management**: Organize expenses by custom categories
-- **Transaction History**: Complete log of all income and expense entries
-- **Responsive Design**: Works perfectly on both desktop and mobile devices
-- **Progressive Web App**: Install as an app on your device for offline access
+## Architecture
 
-## Technologies Used
+```text
+Browser
+ ├── index.html + assets/js/script.js   (all application logic, ES6+)
+ ├── assets/json/*.json                  (category and tooltip definitions)
+ ├── Chart.js                            (doughnut / pie breakdowns)
+ ├── LocalStorage                        (the only data store)
+ └── Web Crypto API                      (AES-256-GCM encrypted export)
+        ▲
+        └── served as static files from GitHub Pages (no server, no database)
+```
 
-- **Vanilla JavaScript**: No frameworks - just clean, efficient JavaScript
-- **HTML5 & CSS3**: Modern web standards for structure and styling
-- **Chart.js**: Beautiful, responsive charts for data visualization
-- **LocalStorage API**: Client-side data persistence
-- **Service Workers**: Offline functionality and PWA capabilities
+There is no backend at all, which is the point: the data never leaves the device, there is no tracking or analytics, and the whole app is a handful of static files.
 
-## Features in Detail
+## What it does
 
-### Transaction Management
-- Add income and expense transactions with ease
-- Categorize each transaction for better organization
-- Edit or delete existing transactions
-- Search and filter through transaction history
+- **Fast entry:** 8 income and 13 expense categories with emoji, custom tags with autocomplete, and quick date buttons (today, yesterday, this week, last week).
+- **Two views:** a home dashboard (charts, recent transactions, quick actions) and a full Transactions page with search, category and type filters.
+- **Full CRUD:** edit in a modal that matches the add form, delete one or many with confirmation.
+- **Encrypted backups:** exports are encrypted with AES-256-GCM through the Web Crypto API.
+- **Mobile first:** responsive layout, slide-out menu, touch-sized controls, glassmorphism-style cards.
 
-### Budget Insights
-- Visual spending breakdown by category
-- Monthly and yearly spending trends
-- Budget vs actual spending comparisons
-- Export data for external analysis
+## The family
 
-### User Experience
-- Clean, intuitive interface
-- Fast performance with no loading delays
-- Dark/light mode support
-- Keyboard shortcuts for power users
+The same idea exists in three builds, each a way to learn something:
 
-This project demonstrates how powerful web applications can be built using just vanilla web technologies, without the complexity of modern frameworks.
+| Build | Stack | Data | Source |
+| --- | --- | --- | --- |
+| **Dhanika** (this page) | Vanilla JS, Bootstrap, Chart.js | Browser only | [Public](https://github.com/Eganathan/Dhanika) |
+| **Dhanika-CMP** | Kotlin Multiplatform, Room (Android, iOS, Desktop) | On device | [Public](https://github.com/Eganathan/Dhanika-CMP) |
+| **DhanikaPlus** | Next.js, React, TypeScript, Radix UI, Tailwind, AWS Amplify | Amplify cloud data | Private |
 
-## GitHub Repository
+## Honest notes
 
-View the source code and contribute to the project: [https://github.com/Eganathan/Dhanika](https://github.com/Eganathan/Dhanika)
-
-## Feedback
-
-Have suggestions or found a bug? We'd love to hear from you! Please share your feedback through our [feedback form](https://forms.gle/CjEv1mxojjrpczJY7).
+- This build is deliberately simple: no accounts, no sync. Clearing browser data clears your transactions, so the encrypted export is your backup.
+- It is not an installable offline app (there is no service worker), though it is lightweight enough to load fast anywhere.

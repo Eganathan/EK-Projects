@@ -3,9 +3,19 @@ title: "Persona - Complete Personal Life Management System"
 date: 2025-10-09
 description: "An all-in-one personal life management platform combining CMS, tasks, contacts, projects, notes, memories, mood tracking, and everything needed for comprehensive personal organization"
 tags: ["cms", "personal-management", "productivity", "life-tracking", "all-in-one", "memories", "mood-tracker"]
-status: "vision"
-website: "https://persona.eknath.dev"
+status: "archived"
+kind: "Concept (not started)"
+period: "Idea"
+source:
+  visibility: "none"
+  note: "No repository yet. This page describes a plan."
+flow:
+  - "Capture: notes, tasks, contacts, memories and mood in one place"
+  - "Connect: everything shares one login and one dashboard"
+  - "Review: timelines and patterns across your life"
 ---
+
+> **Archived (December 2026).** This was only ever a concept: nothing was built and there is no repository.
 
 A comprehensive all-in-one platform designed to centralize every aspect of personal life management. Instead of juggling multiple separate applications for different needs, Persona provides a unified dashboard where you can login and instantly see what's happening in your life across all dimensions.
 

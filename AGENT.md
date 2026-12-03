@@ -37,6 +37,25 @@ actions:  # optional
 Project details start here. The template already supplies the page title.
 ```
 
+Optional structured fields drive the "At a glance", Stack, Languages and "How it flows" blocks on a project page, and the stack chips, language bar and language filter on the homepage cards:
+
+```yaml
+kind: "Web app"            # type label
+period: "2025 – 2026"      # when it was active
+source:                    # public repos link; private ones say so
+  visibility: "public"     # public | private | none
+  url: "https://github.com/user/repo"
+  note: "Optional context"
+stack:                     # grouped chips
+  - group: "Frontend"
+    items: ["React", "Tailwind CSS"]
+languages:                 # bytes as reported by GitHub (gh api repos/OWNER/REPO/languages); bytes is optional
+  - { name: "TypeScript", bytes: 190135 }
+flow: ["Step one", "Step two"]   # the 3-6 step user/data flow
+```
+
+Only claim what the repository shows: check the README and code, and keep private repositories un-linked. Put an architecture sketch in the page body.
+
 Statuses: `live`, `in-progress`, `hold`, `archived`, `completed`, and `vision`. Filters are generated from the statuses actually used. Preserve existing status values unless the owner confirms a change; a stored `live` value is not independent evidence of current deployment.
 
 The homepage uses the title before ` - ` as the compact card title and preserves the full title on detail pages. Search matches titles, descriptions, and tags. Action URLs are deduplicated and external links identify that they open a new tab. Put optional thumbnails in `static/images/`.
