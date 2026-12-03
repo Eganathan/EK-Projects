@@ -71,6 +71,17 @@ Builder authentication (getting into NoCodeREST) is kept strictly separate from 
 - **Collections & Directories**: Power searchable bookmark lists, local business directories, or curated resource hubs with public-read columns and server-protected writes.
 - **Small Business Tools**: Build focused inventory boards or customer request trackers with attachments and related records without wrestling with spreadsheets.
 
+## Technology Stack & Architecture
+
+NoCodeREST is packaged as a single deployable backend with an embedded web console and a downloadable local MCP adapter:
+
+- **Backend & HTTP API**: **Kotlin** (`JVM 21` bytecode on a **Java 25** runtime) with **Ktor 3** (`Netty`, content negotiation, status pages, and `kotlinx.serialization` JSON), built with Gradle into a standalone fat JAR (`nocoderest-api.jar`).
+- **Console, Landing & Docs UI**: **React 19** + **Vite 8** (SWC), compiled during the Gradle build and bundled inside the Ktor JAR so `/`, `/docs/`, `/console/`, and `/openapi.json` run under a same-origin session boundary.
+- **Cloud Infrastructure & Storage**: **Zoho Catalyst** (`java-sdk` 2.5.0) running on **Catalyst AppSail** (Java SE managed runtime), backed by Catalyst record and file storage adapters.
+- **App Authentication & Mail**: **Firebase Admin SDK** (`9.11.0`) for opt-in external ID token verification and **Jakarta Mail** (`angus`) for SMTP email-OTP challenges.
+- **AI Agent Tooling**: A local stdio **MCP Server** (`Node.js 22+`, `@modelcontextprotocol/server`, `zod`) paired with `SKILL.md` workflow instructions and the OpenAPI contract inside a downloadable agent kit.
+- **Verification**: JUnit 5 + `ktor-server-test-host` HTTP contract proofs, Node.js model/MCP unit suites, and automated contract checks.
+
 ## Current Beta Boundaries & What's Next
 
 NoCodeREST is intentionally documented with clear boundaries while in Development beta:
