@@ -4,7 +4,7 @@ date: 2025-10-09
 description: "A desktop sticky-notes app built from scratch with Java Swing and MySQL: a window per note, rich-text basics, search, a-z sort and a recycle bin with restore."
 tags: ["java", "swing", "mysql", "jdbc", "desktop", "notes"]
 status: "archived"
-kind: "Desktop app"
+ptype: "Desktop app"
 period: "2021"
 github: "https://github.com/Eganathan/Stickylets"
 source:

@@ -5,7 +5,7 @@ description: "A basic simple Python application that was developed for solving a
 tags: ["python", "tkinter", "tools", "pre-gpt-era"]
 status: "archived"
 github: "https://github.com/Eganathan/Tanto-Srima-Cashier-Tool"
-kind: "Desktop tool"
+ptype: "Desktop tool"
 period: "2018"
 source:
   visibility: "public"

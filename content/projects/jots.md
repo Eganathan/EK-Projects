@@ -4,7 +4,7 @@ date: 2025-10-09
 description: "A Google Keep-style notes app built to test Zoho Catalyst as a backend: a Java REST function, a plain HTML/JS client and a small shell CLI. Archived."
 tags: ["notes", "rest-api", "zoho-catalyst", "java", "serverless", "experiment"]
 status: "archived"
-kind: "Web app + REST API (experiment)"
+ptype: "Web app + REST API (experiment)"
 period: "2024 – 2025"
 github: "https://github.com/Eganathan/jot-catalyst-app"
 source:

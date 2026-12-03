@@ -1,0 +1,10 @@
+{{- $p := . -}}
+<dl class="spec-strip" aria-label="Project summary">
+  {{ with $p.Params.ptype }}<div><dt>Type</dt><dd>{{ . }}</dd></div>{{ end }}
+  {{ with $p.Params.status }}<div><dt>Status</dt><dd><span class="status status-{{ . }}"><span></span>{{ partial "status-label.html" . }}</span></dd></div>{{ end }}
+  {{ with $p.Params.period }}<div><dt>Period</dt><dd>{{ . }}</dd></div>{{ end }}
+  {{ with $p.Params.source }}<div><dt>Source</dt><dd>
+    {{ if and (eq .visibility "public") .url }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Public on GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a>{{ else if eq .visibility "private" }}Private repository{{ else }}No repository{{ end }}
+  </dd></div>{{ end }}
+</dl>
+{{ with $p.Params.source }}{{ with .note }}<p class="spec-note">{{ . }}</p>{{ end }}{{ end }}

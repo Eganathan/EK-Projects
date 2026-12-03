@@ -4,7 +4,7 @@ date: 2025-10-09
 description: "A task manager organised into groups and projects, with due dates, assignments, invitations and real-time updates. React and InstantDB, signed in with an email code."
 tags: ["tasks", "productivity", "react", "instantdb", "real-time", "collaboration"]
 status: "archived"
-kind: "Web app"
+ptype: "Web app"
 period: "2025"
 demo: "https://tazk.eknath.dev"
 website: "https://tazk.eknath.dev"

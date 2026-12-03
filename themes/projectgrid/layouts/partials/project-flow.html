@@ -1,0 +1,6 @@
+{{ with .Params.flow }}
+<section class="block flow-block" aria-labelledby="flow-h">
+  <h2 id="flow-h" class="block-title">How it works</h2>
+  <ol class="timeline">{{ range $i, $s := . }}<li><span class="timeline-num" aria-hidden="true">{{ add $i 1 }}</span><p>{{ $s }}</p></li>{{ end }}</ol>
+</section>
+{{ end }}

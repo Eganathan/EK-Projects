@@ -1,15 +1,29 @@
 {{ define "main" }}
+{{ $parts := split .Title " - " }}
 <a href="{{ "/" | relURL }}" class="back-link">← All projects</a>
-<article>
-  <header class="article-header panel"><div class="project-detail-meta"><p class="eyebrow">From the workshop</p>{{ with .Params.status }}<span class="status status-{{ . }}"><span></span>{{ partial "status-label.html" . }}</span>{{ end }}</div><h1>{{ .Title }}</h1>{{ with .Description }}<p class="description">{{ . }}</p>{{ end }}<div class="tag-list">{{ range .Params.tags }}<a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</div>
-  <div class="project-actions">
-    {{ $seen := slice }}
-    {{ range slice (dict "label" "Website ↗" "url" .Params.website) (dict "label" "GitHub ↗" "url" .Params.github) (dict "label" "Demo ↗" "url" .Params.demo) (dict "label" "Download ↗" "url" .Params.download) }}
-      {{ if and .url (not (in $seen .url)) }}<a class="action-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}<span class="sr-only"> (opens in a new tab)</span></a>{{ $seen = $seen | append .url }}{{ end }}
-    {{ end }}
-    {{ range .Params.actions }}{{ if not (in $seen .url) }}<a class="action-link" href="{{ .url }}" {{ if .external }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}{{ if .external }} ↗<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>{{ $seen = $seen | append .url }}{{ end }}{{ end }}
-  </div></header>
-  {{ partial "project-facts.html" . }}
-  <div class="article-layout"><div class="article-body panel prose">{{ .Content }}</div>{{ if gt (len .Fragments.Headings) 0 }}<details class="toc" open><summary>In this project</summary>{{ .TableOfContents }}</details>{{ end }}</div>
+<article class="project-page">
+  <header class="project-head">
+    <p class="eyebrow">Project</p>
+    <h1>{{ index $parts 0 }}</h1>
+    {{ if gt (len $parts) 1 }}<p class="project-subtitle">{{ index $parts 1 }}</p>{{ end }}
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    <div class="project-actions">
+      {{ $seen := slice }}
+      {{ range slice (dict "label" "Website ↗" "url" .Params.website) (dict "label" "GitHub ↗" "url" .Params.github) (dict "label" "Demo ↗" "url" .Params.demo) (dict "label" "Download ↗" "url" .Params.download) }}
+        {{ if and .url (not (in $seen .url)) }}<a class="action-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}<span class="sr-only"> (opens in a new tab)</span></a>{{ $seen = $seen | append .url }}{{ end }}
+      {{ end }}
+      {{ range .Params.actions }}{{ if not (in $seen .url) }}<a class="action-link" href="{{ .url }}" {{ if .external }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}{{ if .external }} ↗<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>{{ $seen = $seen | append .url }}{{ end }}{{ end }}
+    </div>
+  </header>
+  {{ partial "project-spec.html" . }}
+  <div class="project-layout">
+    <div class="project-main">
+      {{ partial "project-flow.html" . }}
+      {{ partial "project-sysmap.html" . }}
+      <div class="prose project-prose">{{ .Content }}</div>
+      {{ with .Params.tags }}<div class="tag-list project-tags" aria-label="Tags">{{ range . }}<a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</div>{{ end }}
+    </div>
+    {{ partial "project-rail.html" . }}
+  </div>
 </article>
 {{ end }}

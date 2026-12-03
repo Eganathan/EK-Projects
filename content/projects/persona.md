@@ -4,7 +4,7 @@ date: 2025-10-09
 description: "An all-in-one personal life management platform combining CMS, tasks, contacts, projects, notes, memories, mood tracking, and everything needed for comprehensive personal organization"
 tags: ["cms", "personal-management", "productivity", "life-tracking", "all-in-one", "memories", "mood-tracker"]
 status: "archived"
-kind: "Concept (not started)"
+ptype: "Concept (not started)"
 period: "Idea"
 source:
   visibility: "none"

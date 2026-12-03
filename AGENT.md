@@ -40,7 +40,7 @@ Project details start here. The template already supplies the page title.
 Optional structured fields drive the "At a glance", Stack, Languages and "How it flows" blocks on a project page, and the stack chips, language bar and language filter on the homepage cards:
 
 ```yaml
-kind: "Web app"            # type label
+ptype: "Web app"           # type label (not `kind`, which Hugo reserves)
 period: "2025 – 2026"      # when it was active
 source:                    # public repos link; private ones say so
   visibility: "public"     # public | private | none

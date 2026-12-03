@@ -4,7 +4,7 @@ date: 2025-10-09
 description: "A personal link library with nested folders, tags, search and folder-level public sharing, so good links survive past a 24-hour story. React, TypeScript and InstantDB."
 tags: ["links", "bookmarks", "react", "typescript", "instantdb", "sharing"]
 status: "archived"
-kind: "Web app"
+ptype: "Web app"
 period: "2025 – 2026"
 demo: "https://linkx.eknath.dev"
 website: "https://linkx.eknath.dev"

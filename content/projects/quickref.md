@@ -4,7 +4,7 @@ date: 2024-10-10
 description: "Fast, searchable developer cheatsheets across programming, tools, math and AI, written in Markdown and built with Hugo. Code-copy buttons, outlines and print styles; works without JavaScript."
 tags: ["cheatsheets", "documentation", "hugo", "markdown", "reference", "developer-tools"]
 status: "archived"
-kind: "Static reference site"
+ptype: "Static reference site"
 period: "2024 – present"
 github: "https://github.com/Eganathan/EK-quickRef"
 website: "https://qref.eknath.dev"

@@ -1,0 +1,6 @@
+{{ with .Params.stack }}
+<section class="block sysmap-block" aria-labelledby="sys-h">
+  <h2 id="sys-h" class="block-title">How it's built</h2>
+  <ol class="layers">{{ range . }}<li class="layer"><span class="layer-name">{{ .group }}</span><div class="layer-items">{{ range .items }}<span class="node">{{ . }}</span>{{ end }}</div></li>{{ end }}</ol>
+</section>
+{{ end }}

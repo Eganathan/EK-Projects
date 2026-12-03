@@ -1,0 +1,17 @@
+{{- $p := . -}}
+<aside class="project-rail" aria-label="Project details">
+  {{ if $p.Params.languages }}
+  <section class="rail-block"><h2 class="rail-title">Languages</h2>
+    {{ partial "language-bar.html" (dict "page" $p "legend" true) }}
+    {{ if (index $p.Params.languages 0).bytes }}<p class="rail-note">Share of code by size, from GitHub.</p>{{ end }}
+  </section>
+  {{ end }}
+  {{ with $p.Params.stack }}
+  <section class="rail-block"><h2 class="rail-title">Stack</h2>
+    <dl class="rail-stack">{{ range . }}<dt>{{ .group }}</dt><dd>{{ delimit .items ", " }}</dd>{{ end }}</dl>
+  </section>
+  {{ end }}
+  {{ if gt (len $p.Fragments.Headings) 0 }}
+  <nav class="rail-block toc" aria-label="On this page"><h2 class="rail-title">On this page</h2>{{ $p.TableOfContents }}</nav>
+  {{ end }}
+</aside>

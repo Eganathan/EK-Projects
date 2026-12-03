@@ -17,7 +17,7 @@ actions:
   - label: "Why Write Backends From Scratch?"
     url: "https://md.eknath.dev/posts/software-development/why-are-we-still-writing-backends-from-scratch/"
     external: true
-kind: "Platform prototype (archived)"
+ptype: "Platform prototype (archived)"
 period: "Oct – Dec 2026"
 source:
   visibility: "private"

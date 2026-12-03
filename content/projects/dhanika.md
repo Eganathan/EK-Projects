@@ -4,7 +4,7 @@ date: 2025-08-09
 description: "A privacy-first budget tracker that runs entirely in the browser: log income and expenses, tag them, and see where the money goes in interactive charts. Also built as a Kotlin Multiplatform app and a cloud-backed Next.js variant."
 tags: ["budget", "finance", "privacy", "web-app", "chart-js", "kotlin-multiplatform"]
 status: "archived"
-kind: "Web app (client-side only)"
+ptype: "Web app (client-side only)"
 period: "2025 – 2026"
 github: "https://github.com/Eganathan/Dhanika"
 source:
