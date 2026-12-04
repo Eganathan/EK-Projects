@@ -5,7 +5,8 @@ title = "Projects"
 theme = "projectgrid"
 
 [params]
-  description = "My projects and experiments"
+  description = "Apps, tools and experiments by Eganathan R (Eknath), each with its stack, flow, languages and status."
+  homeTitle = "Projects · What Eknath has built"
   author = "Eganathan R (Eknath)"
   siteid = "projects"
   repository = "EK-Projects"
