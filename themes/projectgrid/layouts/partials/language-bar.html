@@ -7,12 +7,12 @@
 {{- if gt $total 0 -}}
 <div class="lang-bar-wrap">
   <div class="lang-bar" role="img" aria-label="Languages: {{ range $i, $l := $langs }}{{ if $l.bytes }}{{ if $i }}, {{ end }}{{ $l.name }} {{ printf "%.0f" (div (mul 100.0 $l.bytes) $total) }}%{{ end }}{{ end }}">
-    {{- range $i, $l := $langs }}{{ if $l.bytes }}<span class="lang-seg lang-c{{ mod $i 5 }}" style="{{ printf "width:%.2f%%" (div (mul 100.0 $l.bytes) $total) | safeCSS }}"></span>{{ end }}{{ end -}}
+    {{- range $i, $l := $langs }}{{ if $l.bytes }}<span class="lang-seg lang-k{{ partial "lang-index.html" $l.name }}" style="{{ printf "width:%.2f%%" (div (mul 100.0 $l.bytes) $total) | safeCSS }}"></span>{{ end }}{{ end -}}
   </div>
   {{- if $legend }}
-  <ul class="lang-legend">{{ range $i, $l := $langs }}<li><span class="lang-dot lang-c{{ mod $i 5 }}" aria-hidden="true"></span>{{ $l.name }}{{ if $l.bytes }} <span class="lang-pct">{{ printf "%.0f" (div (mul 100.0 $l.bytes) $total) }}%</span>{{ end }}</li>{{ end }}</ul>
+  <ul class="lang-legend">{{ range $i, $l := $langs }}<li><span class="lang-dot lang-k{{ partial "lang-index.html" $l.name }}" aria-hidden="true"></span>{{ $l.name }}{{ if $l.bytes }} <span class="lang-pct">{{ printf "%.0f" (div (mul 100.0 $l.bytes) $total) }}%</span>{{ end }}</li>{{ end }}</ul>
   {{- end }}
 </div>
 {{- else if $legend }}
-{{- with $langs }}<ul class="lang-legend">{{ range $i, $l := . }}<li><span class="lang-dot lang-c{{ mod $i 5 }}" aria-hidden="true"></span>{{ $l.name }}</li>{{ end }}</ul>{{ end }}
+{{- with $langs }}<ul class="lang-legend">{{ range $i, $l := . }}<li><span class="lang-dot lang-k{{ partial "lang-index.html" $l.name }}" aria-hidden="true"></span>{{ $l.name }}</li>{{ end }}</ul>{{ end }}
 {{- end -}}

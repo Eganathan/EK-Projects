@@ -4,8 +4,8 @@
 <article class="project-page">
   <header class="project-head">
     <p class="eyebrow">Project</p>
-    <h1>{{ index $parts 0 }}</h1>
-    {{ if gt (len $parts) 1 }}<p class="project-subtitle">{{ index $parts 1 }}</p>{{ end }}
+    <div class="project-title-row">{{ partial "project-cover.html" (dict "page" . "size" "lg") }}<div><h1>{{ index $parts 0 }}</h1>
+    {{ if gt (len $parts) 1 }}<p class="project-subtitle">{{ index $parts 1 }}</p>{{ end }}</div></div>
     {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
     <div class="project-actions">
       {{ $seen := slice }}

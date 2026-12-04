@@ -1,0 +1,7 @@
+{{- /* CSS-only cover tile: gradient from the project's top two languages, plus its monogram. No image bytes. */ -}}
+{{- $p := .page -}}{{- $size := .size | default "md" -}}
+{{- $a := 9 -}}{{- $b := 8 -}}
+{{- $langs := $p.Params.languages | default slice -}}
+{{- if ge (len $langs) 1 }}{{ $a = partial "lang-index.html" (index $langs 0).name }}{{ $b = $a }}{{ end -}}
+{{- if ge (len $langs) 2 }}{{ $b = partial "lang-index.html" (index $langs 1).name }}{{ end -}}
+<span class="cover cover-{{ $size }}" style="{{ printf "--ca:var(--lk%d);--cb:var(--lk%d)" $a $b | safeCSS }}" aria-hidden="true">{{ substr (index (split $p.Title " - ") 0) 0 1 }}</span>

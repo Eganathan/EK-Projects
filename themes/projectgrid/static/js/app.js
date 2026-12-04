@@ -25,3 +25,19 @@
   document.querySelector('[data-reset]')?.addEventListener('click', () => { input.value = ''; status = 'all'; if (langSelect) langSelect.value = ''; update(); input.focus(); });
   if (input) update();
 })();
+// Count-up for the summary numbers (skipped for reduced motion).
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const end = Number(el.dataset.count);
+    if (reduce || !end) return;
+    const start = performance.now(), duration = 700;
+    const tick = now => {
+      const t = Math.min(1, (now - start) / duration);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(tick);
+  });
+})();
