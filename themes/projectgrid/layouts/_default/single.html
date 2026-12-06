@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{ partial "projects-top.html" . }}
 {{ $parts := split .Title " - " }}
 <a href="{{ "/" | relURL }}" class="back-link">← All projects</a>
 <article class="project-page">
