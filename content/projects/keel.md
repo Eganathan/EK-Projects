@@ -1,0 +1,86 @@
+---
+title: "Keel - A Project Workspace for People and AI Agents"
+date: 2026-12-06
+description: "A local, file-based workspace for todos, changelogs, docs and saved scripts that people and AI coding agents share. An MCP server, a CLI, a small web page and a Telegram bridge for Claude Code. Alpha, open source."
+tags: ["ai-agents", "mcp", "claude-code", "python", "cli", "workflow", "telegram", "open-source"]
+status: "in-progress"
+ptype: "Developer tool (CLI, MCP server, web page)"
+period: "2026 – present"
+github: "https://github.com/Eganathan/keel"
+website: "https://pypi.org/project/keelhq/"
+source:
+  visibility: "public"
+  url: "https://github.com/Eganathan/keel"
+  note: "Alpha. MIT licensed. Published on PyPI as keelhq."
+stack:
+  - group: "Core"
+    items: ["Python 3.11+", "JSON Schema (the specification is the product)", "Files in a hidden .keel/ folder, one file per item"]
+  - group: "Agent interface"
+    items: ["MCP server (40 tools)", "Claude Code hooks and slash commands", "Markdown skills and an agent guide"]
+  - group: "People interface"
+    items: ["CLI", "Local web page (standard library HTTP server, plain JavaScript)", "Telegram"]
+  - group: "Quality"
+    items: ["pytest (800+ tests)", "ruff and mypy strict", "A browser check with Playwright"]
+languages:
+  - { name: "Python", bytes: 679139 }
+  - { name: "JavaScript", bytes: 114902 }
+  - { name: "CSS", bytes: 19748 }
+  - { name: "Markdown" }
+actions:
+  - label: "Install from PyPI"
+    url: "https://pypi.org/project/keelhq/"
+    external: true
+  - label: "Read the guide"
+    url: "https://github.com/Eganathan/keel/blob/main/docs/guide.md"
+    external: true
+flow:
+  - "keel init makes a .keel/ folder in your project: todos, RCAs, releases, a changelog, docs"
+  - "An AI agent reads the briefing at session start and works through the MCP tools or the same CLI"
+  - "Every change is validated against a workflow, so a refused move says which rule failed"
+  - "Repeated work is saved as an action: a Markdown file and a script you approve once"
+  - "Claude Code can ping your phone on Telegram when it stops, and your reply continues the session"
+---
+
+I run several projects with AI coding agents, and the same problem kept coming back: every session starts by re-explaining where things stand. I solved it once with a folder of Markdown files above my repositories (I wrote about [that experiment](https://md.eknath.dev/posts/software-development/ai-command-center-expriment/)). It worked, but it was a pile of conventions. Keel is the same idea with the conventions turned into a tool that checks them.
+
+## What it is
+
+Keel keeps a project's working state in one hidden `.keel/` folder: todos, root cause analyses, releases, a changelog and a docs index. Each item is a small JSON file, so Git shows exactly what changed. People use it through a CLI and a local web page. Agents use it through an MCP server, or the same commands when MCP is not available.
+
+The point is that an agent starts a session already knowing what is in flight, and cannot quietly break the rules of the project, because moves between states go through workflows that say what must be true first.
+
+## Architecture
+
+```text
+.keel/                           your project, committed to git
+  collections/<name>/items/*.json   one file per item
+  workflows/*.json                  states, allowed moves, rules
+  actions/<id>.md + script          saved work you have approved
+  local/                            per machine, never committed (audit, logs, approvals)
+
+Agent (Claude Code, others)                  Person
+   │  MCP tools / keel CLI                      │  keel CLI · keel ui · Telegram
+   └──────────────► Keel core ◄─────────────────┘
+                    validates every change against the JSON Schemas in spec/
+                    writes an audit line · never deletes data
+```
+
+## What is in it
+
+- **A specification first.** The schemas in `spec/` define every file, and 40 tool definitions are what the MCP server registers its tools from. Contract tests keep code, examples and specs in agreement.
+- **Workflows with rules.** A todo cannot reach testing without a changelog entry, if you ask for that. A refused move names the rule.
+- **A briefing that costs little.** Session start loads what is in flight inside a token budget, and the default list view returns only an id, title, state and parent.
+- **Actions.** Any repeated chore becomes a Markdown file plus a script. Nothing runs until a person approves the exact files, and changing either file switches it off again. Approved actions appear as Claude Code slash commands.
+- **Listeners.** An action can answer events (a move, an add) and warn or block, such as a stacking guard that warns (or refuses) when two or more items of a project already wait in testing.
+- **Telegram for Claude Code.** One command sets it up for every project. When Claude Code stops, needs permission or fails, a message arrives on the phone, and a reply continues the same session. It only waits while you are away, never holds the terminal hostage, and keeps a small log of what it did.
+- **Safety by design.** Agents cannot delete, never see secret values (only `env:NAME` references), and send messages only after a preview.
+
+## What it is not
+
+It is not a hosted service, and it has no accounts. It is local first, one writer at a time, and it is alpha: the data format is frozen at version 1 with a tested migration, but the tool surface can still change between alphas.
+
+## Where it stands
+
+The first public alphas are on PyPI. Next up are an Extensions page in the web UI, more Claude Code hooks, and a way for Keel to offer to report its own errors as issues, with your consent.
+
+Install it with `uv tool install --prerelease allow "keelhq[mcp]"`, then run `keel init --preset tracker` in a project and `keel agent-guide` to see what an agent sees.
