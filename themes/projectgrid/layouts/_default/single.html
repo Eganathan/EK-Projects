@@ -10,9 +10,9 @@
     <div class="project-actions">
       {{ $seen := slice }}
       {{ range slice (dict "label" "Website ↗" "url" .Params.website) (dict "label" "GitHub ↗" "url" .Params.github) (dict "label" "Demo ↗" "url" .Params.demo) (dict "label" "Download ↗" "url" .Params.download) }}
-        {{ if and .url (not (in $seen .url)) }}<a class="action-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}<span class="sr-only"> (opens in a new tab)</span></a>{{ $seen = $seen | append .url }}{{ end }}
+        {{ if and .url (not (in $seen .url)) }}<a class="ek-btn" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}<span class="sr-only"> (opens in a new tab)</span></a>{{ $seen = $seen | append .url }}{{ end }}
       {{ end }}
-      {{ range .Params.actions }}{{ if not (in $seen .url) }}<a class="action-link" href="{{ .url }}" {{ if .external }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}{{ if .external }} ↗<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>{{ $seen = $seen | append .url }}{{ end }}{{ end }}
+      {{ range .Params.actions }}{{ if not (in $seen .url) }}<a class="ek-btn" href="{{ .url }}" {{ if .external }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}{{ if .external }} ↗<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>{{ $seen = $seen | append .url }}{{ end }}{{ end }}
     </div>
   </header>
   {{ partial "project-spec.html" . }}
