@@ -1,7 +1,7 @@
 ---
 title: "QRef: Cheatsheets"
 date: 2026-12-07
-description: "42 refreshers on languages, command-line tools, platforms, AI and maths. Commands and syntax in one vertical page, separated by clear headings, with copy buttons on every code block."
+description: "43 refreshers on languages, command-line tools, platforms, AI and maths. Commands and syntax in one vertical page, separated by clear headings, with copy buttons on every code block."
 tags: ["cheatsheets", "reference", "hugo", "markdown", "developer-tools", "quickref"]
 status: "live"
 ptype: "Static reference site (one area of QuickRef)"
@@ -39,12 +39,12 @@ A cheatsheet is for the moment you know the thing but have forgotten the exact w
 
 ## What is in it
 
-42 cheatsheets in five groups:
+43 cheatsheets in five groups:
 
 | Group | Pages | Examples |
 |---|---|---|
 | Languages | 9 | Go, Java, Kotlin, Python, C, C++ |
-| Command-line tools | 14 | Git, Docker, curl, jq, Vim, tmux |
+| Command-line tools | 15 | Git, Docker, curl, jq, Vim, tmux, Lynx |
 | Platforms and bots | 4 | Android, web development, Telegram bots, Zoho Cliq bots |
 | AI | 4 | Claude CLI, Gemini CLI, prompt engineering |
 | Mathematics | 11 | Statistics, matrices, pre-calculus |
