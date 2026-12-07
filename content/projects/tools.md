@@ -1,7 +1,7 @@
 ---
 title: "Tools - Open a link, see the answer"
 date: 2026-12-07
-description: "19 small tools (checklist, charts, diagrams, a palette, a report) that fill themselves in from a link. A person opens the link; an AI agent builds it. Every tool is also a plain function you can run from the command line."
+description: "20 small tools (checklist, charts, diagrams, a palette, a report) that fill themselves in from a link. A person opens the link; an AI agent builds it. Every tool is also a plain function you can run from the command line."
 tags: ["tools", "ai-agents", "hugo", "javascript", "visualisation", "design-system"]
 status: "live"
 ptype: "Static site of small tools"
@@ -49,7 +49,7 @@ I wanted one place where an AI agent could hand me a finished picture instead of
 
 ## The tools
 
-19 of them, in a few groups: checklists and journeys; charts (pie, bar); tables, comparisons and lookups; diagrams and sequence charts; timelines and decision matrices; a capacity calculator and a percentage calculator; a palette; and **Report Canvas**, which puts any of the others inside one Markdown message and gives one link.
+20 of them, in a few groups: checklists and journeys; charts (pie, bar); tables, comparisons and lookups; diagrams and sequence charts; timelines, decision matrices and a 2x2 quadrant; a capacity calculator and a percentage calculator; a palette; and **Report Canvas**, which puts any of the others inside one Markdown message and gives one link.
 
 ## How a link works
 
