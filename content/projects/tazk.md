@@ -37,18 +37,19 @@ Task management matters whether the task is a work deadline, a household chore o
 
 ## Architecture
 
-```text
-Browser (React 19 SPA, Create React App tooling, Tailwind)
- ├── pages: Dashboard · MyTasks · Projects · ProjectDetail · Login
- ├── components: Create{Group,Project,Task,PersonalTask}Modal · TaskCard
- │               TaskDetailModal · Invite/Invitation managers
- ├── contexts/AuthContext
- └── lib/instant.js ───▶ InstantDB
-                           ├── real-time queries (every open tab stays in sync)
-                           ├── magic-code authentication
-                           └── group/project membership + role permissions
-Deployed on Vercel
-```
+{{< tool name="diagram" title="How Tazk fits together" caption="The app runs in the browser and is deployed on Vercel. InstantDB holds the data and handles sign-in." >}}
+group Browser (React 19, Tailwind): Pages, Components, Auth context, Instant client
+group InstantDB: Real-time queries, Magic-code sign-in, Roles and membership
+Pages -> Instant client
+Components -> Instant client
+Auth context -> Instant client
+Instant client -> Real-time queries: every open tab stays in sync
+Instant client -> Magic-code sign-in
+Instant client -> Roles and membership: group and project permissions
+{{< /tool >}}
+
+- **Pages:** Dashboard, MyTasks, Projects, ProjectDetail, Login.
+- **Components:** the Create modals (group, project, task, personal task), TaskCard, TaskDetailModal and the invite and invitation managers.
 
 ## What it does
 
