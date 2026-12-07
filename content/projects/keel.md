@@ -16,11 +16,11 @@ stack:
   - group: "Core"
     items: ["Python 3.11+", "JSON Schema (the specification is the product)", "Files in a hidden .keel/ folder, one file per item"]
   - group: "Agent interface"
-    items: ["MCP server (40 tools)", "Claude Code hooks and slash commands", "Markdown skills and an agent guide"]
+    items: ["MCP server (40 tools)", "Claude Code hooks (stop, notification, failure, permission) and slash commands", "Markdown skills and an agent guide"]
   - group: "People interface"
     items: ["CLI", "Local web page (standard library HTTP server, plain JavaScript)", "Telegram"]
   - group: "Quality"
-    items: ["pytest (800+ tests)", "ruff and mypy strict", "A browser check with Playwright"]
+    items: ["pytest (850+ tests)", "ruff and mypy strict", "A browser check with Playwright"]
 languages:
   - { name: "Python", bytes: 679139 }
   - { name: "JavaScript", bytes: 114902 }
@@ -72,7 +72,7 @@ Agent (Claude Code, others)                  Person
 - **A briefing that costs little.** Session start loads what is in flight inside a token budget, and the default list view returns only an id, title, state and parent.
 - **Actions.** Any repeated chore becomes a Markdown file plus a script. Nothing runs until a person approves the exact files, and changing either file switches it off again. Approved actions appear as Claude Code slash commands.
 - **Listeners.** An action can answer events (a move, an add) and warn or block, such as a stacking guard that warns (or refuses) when two or more items of a project already wait in testing.
-- **Telegram for Claude Code.** One command sets it up for every project. When Claude Code stops, needs permission or fails, a message arrives on the phone, and a reply continues the same session. It only waits while you are away, never holds the terminal hostage, and keeps a small log of what it did.
+- **Telegram for Claude Code.** One command sets it up once for every project. When Claude Code stops, needs permission or fails, a message arrives on the phone with Claude's reply formatted properly, and a reply continues the same session. Your message gets 👀 when it arrives and 👌 when it reaches Claude, the chat shows "typing" while Claude works, and a project is addressed by replying to its message or `@project`. Keel only takes what is meant for it, so another tool on the chat is left alone. It waits for a reply only while you are away, never holds the terminal hostage, offers Allow and Deny buttons for permission prompts, and keeps a small log of what it did (`keel log`).
 - **Safety by design.** Agents cannot delete, never see secret values (only `env:NAME` references), and send messages only after a preview.
 
 ## What it is not
@@ -81,6 +81,6 @@ It is not a hosted service, and it has no accounts. It is local first, one write
 
 ## Where it stands
 
-The first public alphas are on PyPI. Next up are an Extensions page in the web UI, more Claude Code hooks, and a way for Keel to offer to report its own errors as issues, with your consent.
+The alphas are on PyPI. Next up are the progress message and keep-awake for Telegram, an Extensions page in the web UI, more Claude Code hooks, rules loaded at session start and a Stop guard (so agents use Keel without being asked), and a way for Keel to offer to report its own errors as issues, with your consent.
 
 Install it with `uv tool install --prerelease allow "keelhq[mcp]"`, then run `keel init --preset tracker` in a project and `keel agent-guide` to see what an agent sees.
