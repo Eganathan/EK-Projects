@@ -27,16 +27,13 @@ In 2018 I was working in a restaurant in Auroville, where the price a guest paid
 
 ## Architecture
 
-```text
-Single Python file (Tkinter GUI, no dependencies beyond the standard library)
- ├── Price entry field ── Enter / buttons ──▶ add or subtract from a running bill
- ├── Calculate ──▶ shows two results from the same total
- │                   • total with 5% tax        (the outsider price)
- │                   • total less 20%           (the resident price)
- ├── Running "today's sale" total across bills
- ├── Reset for the next customer
- └── Keyboard shortcuts window (add, subtract and calculate without the mouse)
-```
+It is one Python file (a Tkinter window, with no dependencies beyond the standard library):
+
+- **Price entry field:** press Enter or use the buttons to add to or subtract from a running bill.
+- **Calculate:** shows two results from the same total: the total with 5% tax (the outsider price) and the total less 20% (the resident price).
+- **Today's sale:** a running total across bills.
+- **Reset:** clears the bill for the next customer.
+- **Keyboard shortcuts window:** add, subtract and calculate without the mouse.
 
 ## What it does
 

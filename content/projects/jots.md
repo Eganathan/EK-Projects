@@ -39,17 +39,21 @@ Jots was an experiment, not a product. I wanted to learn where Zoho Catalyst is 
 
 ## Architecture
 
-```text
-Client (client/)                       Catalyst serverless
- index.html · home.html · collections.html        │
- main.js  ───────── HTTPS / JSON ───────▶  JotServerApp (Java function)
-                                            ├─ JotServerApp      routing
-                                            ├─ BaseService       single-note CRUD
-                                            ├─ BulkBaseService   list / bulk
-                                            ├─ JotDTO · JotException
-                                            └─ Catalyst Data Store: `notes` table via ZCQL / ZCRowObject
-jot_cli/jot_cli.sh ───────────────────────▶ same REST API
-```
+{{< tool name="diagram" title="How Jots fits together" caption="A plain web client talks to a Java function on Zoho Catalyst over HTTPS and JSON. A shell script uses the same REST API." >}}
+group Client: Web pages, main.js, jot_cli.sh
+group Catalyst serverless: JotServerApp, BaseService, BulkBaseService, Data Store
+Web pages -> main.js
+main.js -> JotServerApp: HTTPS / JSON
+jot_cli.sh -> JotServerApp: the same REST API
+JotServerApp -> BaseService: single-note CRUD
+JotServerApp -> BulkBaseService: list and bulk
+BaseService -> Data Store: ZCQL / ZCRowObject
+BulkBaseService -> Data Store
+{{< /tool >}}
+
+- **Web pages:** `index.html`, `home.html` and `collections.html`, with the logic in `main.js` (in `client/`). The shell client is `jot_cli/jot_cli.sh`.
+- **JotServerApp:** the Java function, which does the routing. `JotDTO` and `JotException` are its data and error types.
+- **Data Store:** the `notes` table, reached through ZCQL and `ZCRowObject`.
 
 ## The API
 

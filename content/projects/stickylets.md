@@ -33,16 +33,14 @@ A desktop sticky-notes app inspired by the Windows one, written from scratch in 
 
 ## Architecture
 
-```text
-Stickylets.java            entry point
- ├── Notes.java            main window (Swing JFrame)
- │     list of notes · search field · a-z sort · New Note · Recycle
- ├── Leafs.java            one window per note (JTextPane + StyledDocument)
- │     Bold · Italic · UPPERCASE buttons
- ├── DisabledNote.java     a trashed note, with Restore and Delete
- ├── TextChangeTemp.java / AttributeSaver.java   small callbacks and holders
- └── DB.java ── JDBC ──▶ MySQL (notes table, an `intrash` flag for the recycle bin)
-```
+The app is a few Java classes (Swing, with MySQL for storage):
+
+- **`Stickylets.java`:** the entry point.
+- **`Notes.java`:** the main window (a `JFrame`) with the list of notes, a search field, an a-z sort, New Note and Recycle.
+- **`Leafs.java`:** one window per note (`JTextPane` with a `StyledDocument`) with Bold, Italic and UPPERCASE buttons.
+- **`DisabledNote.java`:** a trashed note, with Restore and Delete.
+- **`TextChangeTemp.java` and `AttributeSaver.java`:** small callbacks and holders.
+- **`DB.java`:** talks to MySQL over JDBC. The notes table has an `intrash` flag for the recycle bin.
 
 ## What it does
 

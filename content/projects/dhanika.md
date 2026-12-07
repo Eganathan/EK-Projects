@@ -36,16 +36,17 @@ I was tracking money in online sheets, and some friends found it hard to *see* w
 
 ## Architecture
 
-```text
-Browser
- ├── index.html + assets/js/script.js   (all application logic, ES6+)
- ├── assets/json/*.json                  (category and tooltip definitions)
- ├── Chart.js                            (doughnut / pie breakdowns)
- ├── LocalStorage                        (the only data store)
- └── Web Crypto API                      (AES-256-GCM encrypted export)
-        ▲
-        └── served as static files from GitHub Pages (no server, no database)
-```
+{{< tool name="diagram" title="How Dhanika is built" caption="Everything runs in the browser. It is served as static files from GitHub Pages, with no server and no database." >}}
+group Browser: Page and logic, Category data, Chart.js, LocalStorage, Web Crypto
+Page and logic -> Category data: reads the categories and tooltips
+Page and logic -> Chart.js: doughnut and pie breakdowns
+Page and logic -> LocalStorage: the only data store
+Page and logic -> Web Crypto: AES-256-GCM encrypted export
+GitHub Pages -> Page and logic: static files
+{{< /tool >}}
+
+- **Page and logic:** `index.html` and `assets/js/script.js`, which hold all the application logic (ES6+).
+- **Category data:** `assets/json/*.json`, the category and tooltip definitions.
 
 There is no backend at all, which is the point: the data never leaves the device, there is no tracking or analytics, and the whole app is a handful of static files.
 

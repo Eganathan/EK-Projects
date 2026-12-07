@@ -39,19 +39,19 @@ The problem is small and very familiar: someone shares a great playlist or resou
 
 ## Architecture
 
-```text
-Browser (React + TypeScript SPA, built with Vite, served by Vercel)
- ├── Owner area
- │    ├── FolderTree · FolderBreadcrumbs · FolderContentsView
- │    ├── AddLinkForm · AddFolderForm · ConfirmDialog
- │    └── ShareDialog · ShareFolderDialog
- ├── Public area (read-only)
- │    └── PublicProfile · PublicFolderTree · PublicLinkList · SharedFolder
- ├── Hooks / context: useAuth · useAppState · useDemoMode · ThemeContext
- └── lib/instant.ts ───▶ InstantDB (real-time queries, auth, permissions)
-                              └── instant.perms.ts: owner-only writes,
-                                  public read for folders marked public
-```
+{{< tool name="diagram" title="How LinkX fits together" caption="A React and TypeScript app built with Vite and served by Vercel. InstantDB handles the data, sign-in and permissions." >}}
+group Owner area: Folder tree, Folder contents, Add forms, Share dialogs
+group Public area (read-only): Public profile, Public folder tree, Public link list, Shared folder
+Folder contents -> Hooks and context
+Public profile -> Hooks and context
+Hooks and context -> Instant client
+Instant client -> InstantDB: real-time queries, auth, permissions
+{{< /tool >}}
+
+- **Owner area:** `FolderTree`, `FolderBreadcrumbs`, `FolderContentsView`, `AddLinkForm`, `AddFolderForm`, `ConfirmDialog`, `ShareDialog` and `ShareFolderDialog`.
+- **Public area:** `PublicProfile`, `PublicFolderTree`, `PublicLinkList` and `SharedFolder`.
+- **Hooks and context:** `useAuth`, `useAppState`, `useDemoMode` and `ThemeContext`. The InstantDB client is `lib/instant.ts`.
+- **Permissions:** `instant.perms.ts` allows owner-only writes and public reads for folders marked public.
 
 There is no custom server. InstantDB's permission rules are the security boundary: only the owner can create, edit or delete, and anyone can read a folder that is marked public.
 
