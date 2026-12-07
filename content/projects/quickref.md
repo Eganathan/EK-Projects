@@ -1,10 +1,10 @@
 ---
-title: "QuickRef - Developer Cheatsheets"
-date: 2024-10-10
-description: "Fast, searchable developer cheatsheets across programming, tools, math and AI, written in Markdown and built with Hugo. Code-copy buttons, outlines and print styles; works without JavaScript."
-tags: ["cheatsheets", "documentation", "hugo", "markdown", "reference", "developer-tools"]
-status: "archived"
-ptype: "Static reference site"
+title: "QuickRef - Cheatsheets, Skills and a Trove"
+date: 2026-12-07
+description: "One site for three kinds of reference: cheatsheets to look things up, skills to follow step by step, and a trove of other people's work worth coming back to. Markdown in, a fast static site out."
+tags: ["quickref", "cheatsheets", "skills", "trove", "documentation", "hugo", "markdown", "agent-skills"]
+status: "live"
+ptype: "Static reference site (three areas)"
 period: "2024 – present"
 github: "https://github.com/Eganathan/EK-quickRef"
 website: "https://qref.eknath.dev"
@@ -13,11 +13,11 @@ source:
   url: "https://github.com/Eganathan/EK-quickRef"
 stack:
   - group: "Generator"
-    items: ["Hugo", "Custom quickref theme"]
+    items: ["Hugo", "Custom quickref theme (shared design system)"]
   - group: "Content"
     items: ["Markdown with front matter"]
   - group: "Frontend"
-    items: ["Vanilla JavaScript (search, copy)", "CSS (responsive + print)"]
+    items: ["Vanilla JavaScript (search, copy, area switch)", "CSS (responsive, print)"]
   - group: "Hosting"
     items: ["GitHub Actions to a static host"]
 languages:
@@ -26,44 +26,57 @@ languages:
   - { name: "JavaScript" }
   - { name: "CSS" }
 actions:
-  - label: "Browse Cheatsheets"
-    url: "https://qref.eknath.dev"
+  - label: "Cheatsheets"
+    url: "https://qref.eknath.dev/"
+    external: true
+  - label: "Skills"
+    url: "https://qref.eknath.dev/skills/"
+    external: true
+  - label: "Trove"
+    url: "https://qref.eknath.dev/trove/"
     external: true
 flow:
-  - "Write a reference as Markdown in a collection folder"
-  - "Front matter (title, description, categories, tags) drives listing and search"
-  - "Hugo builds collection, tag and reference pages"
+  - "Write a page as Markdown in the folder for its area"
+  - "Front matter says what it is: a cheatsheet group, a skill, or a Trove entry with its reason"
+  - "Hugo builds the pages, the search, the tag pages and a Markdown copy of every page"
+  - "Skills also get a downloadable SKILL.md that an AI agent can use"
   - "A workflow publishes the static site"
-  - "Readers search with / and copy code with one click"
 ---
 
-> **Archived (December 2026).** The site is no longer under active development; the source stays public on GitHub.
+Every developer keeps notes for "how did that go again". I kept mine in one place and, over time, it turned into three different things that needed three different names. So QuickRef is now three areas on one site, and each is its own project below.
 
-Every developer keeps a pile of "how did that command go again" notes. QuickRef is mine, turned into something fast enough to actually reach for mid-task.
+## The three parts
+
+- **[QRef: Cheatsheets](/projects/quickref-cheatsheets/)** is for looking things up in a minute: Docker, Git, Go, regular expressions, statistics.
+- **[QRef: Skills](/projects/quickref-skills/)** is for doing a thing step by step, as a person or as an AI agent: high-level design, problem solving, technical writing.
+- **[QRef: Trove](/projects/quickref-trove/)** is a shelf of other people's work worth coming back to: talks, playlists, fonts, palettes. Each entry says why it is on the shelf.
 
 ## Architecture
 
 ```text
-content/<collection>/<reference>.md     5 collections: ai · links · math · programming · tools
-        │  front matter: title, description, categories, tags
+content/
+  programming/ tools/ platforms/ ai/ math/   42 cheatsheets
+  skills/                                    4 skills
+  trove/                                     entries, each with a reason
+        │  front matter: title, description, tags (and for the Trove: kind, link, why)
         ▼
-Hugo + quickref theme ──▶ home (grouped by collection) · collection pages · tag pages
-        │                  reference page: outline, code-copy buttons, responsive tables, print styles
+Hugo + quickref theme ──▶ one home with three areas · tag pages · every page also served as Markdown
+        │                  skills also served as SKILL.md
         ▼
 GitHub Actions ──▶ static site at qref.eknath.dev
 ```
 
-## Reader experience
+## What they share
 
-- **Search** matches titles, descriptions and tags; press `/` to focus it.
-- **Collection and tag pages** work without JavaScript.
-- **Reference pages** have an outline, copy buttons on code blocks, tables that stay readable on small screens, and print styles.
-- **Shared look:** header, footer and design tokens come from the same shared theme as the other eknath.dev sites.
+- **One search**, `/` to focus it, across titles, descriptions and tags.
+- **One design system** with the other four sites: the same header, tokens, buttons and 404 page.
+- **A Markdown copy of every page**, so a person or an agent can take the text without the layout.
+- **Old addresses keep working.** The areas were renamed in December 2026 and the previous paths redirect.
 
-## Writing a reference
+## What it is not
 
-Drop a Markdown file into `content/<collection>/`, fill in the front matter, set `draft: false`, and push. The repository's `how-to-write.md` holds the content conventions.
+It is not a wiki and takes no contributions through the site. Changes are pull requests on GitHub.
 
-## Honest note
+## Where it stands
 
-The technical examples are existing reference material and have not all been re-verified recently, so treat a command as a starting point and check the tool's own docs for anything destructive.
+Live. It was reorganised in December 2026 from one pile of cheatsheets into the three areas above, and the Trove has just started filling up.
