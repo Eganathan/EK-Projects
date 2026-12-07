@@ -1,0 +1,15 @@
+# {{ .Site.Title }} (projects.eknath.dev)
+
+> {{ .Site.Params.description }}
+
+Projects built by Eganathan R (Eknath): tools, side projects and ideas, each with what it is, how it works and where it stands. A page's status is one of live, in progress, on hold, archived, completed or vision.
+
+## Projects
+{{ range (where .Site.RegularPages "Section" "projects").ByTitle }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description | plainify | truncate 180 }}{{ with .Params.status }} (status: {{ . }}){{ end }}
+{{- end }}
+
+## Optional
+
+- [RSS feed]({{ "index.xml" | absURL }})
+- [Sitemap]({{ "sitemap.xml" | absURL }})

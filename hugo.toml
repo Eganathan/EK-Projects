@@ -17,11 +17,17 @@ theme = "projectgrid"
       unsafe = true
 
 [outputs]
-  home = ["HTML", "RSS", "RECENT"]
+  home = ["HTML", "RSS", "RECENT", "LLMS"]
   section = ["HTML", "RSS"]
 
 [services.rss]
   limit = -1
+
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
 
 [outputFormats.RECENT]
   mediaType = "application/json"
