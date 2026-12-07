@@ -47,6 +47,7 @@ link      where it lives, on someone else's site
 why       one or two sentences on why it is useful
 tags      for example the speaker's name
 video     optional: a YouTube id, to play it on the page
+cta       optional: a second link, shown as the main button
 ```
 
 Entries are grouped by kind. A talk, a playlist, a channel and a video all sit together under "Talks and videos".
@@ -57,8 +58,8 @@ A page with a video does not contact YouTube until you press play. Before that t
 
 ## Why it is mine
 
-I add entries myself, one at a time, as I find things worth keeping. I do not seed it with a list of popular links. The first entries are the channel and two playlists of the person who taught me to stay in the terminal.
+I add entries myself, one at a time, as I find things worth keeping. I do not seed it with a list of popular links. The first entry is a Linux terminal video by the person who taught me to stay in the terminal, with a button to his open-source Tech Career Boost on GitHub.
 
 ## Where it stands
 
-Live and small on purpose. Related entries, a way to find an entry by its speaker and a link check for dead links are on the list.
+Live and small on purpose, with one entry so far. Links go stale: the playlist I added first had its videos made private within a day, so I took it out and kept the one video that still plays. That is why a check for dead links is on the list, along with related entries and a way to find an entry by its speaker.
