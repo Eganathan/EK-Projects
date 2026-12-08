@@ -57,7 +57,7 @@ For why you might want it and how to install it, see the [Aliasly site](https://
 
 ## High-level design
 
-This describes version 0.2.0.
+This describes version 0.3.0.
 
 ### Goal and limits
 
@@ -72,6 +72,7 @@ It is **not** a shell, a task runner or a secrets store, and there is no Aliasly
 - A change shows up in open terminals without restarting them.
 - Text typed as a value is never run as code.
 - A shared file cannot change anything until you have seen it.
+- An AI agent can read the list and check a command without running it.
 
 ### Where data lives
 
@@ -103,9 +104,11 @@ al binary -> Your git repository: sync and push
 This is what happens between typing a name and seeing the result.
 
 1. At startup, `al init` prints one shell function for each alias in effect: the default set plus the active profile.
-2. The function calls `al` with the alias name and your arguments, so an edited command applies at once.
+2. The function calls a hidden `al` command with the alias name and your arguments. An edited command applies at once, and a name such as `sync` still runs your alias.
 3. `al` fills each `{{name}}`, quoting the value for the place it lands in. Extra arguments go to the end.
 4. The command runs in your shell, and its exit code is passed back.
+
+`al show` goes through the same filling-in and prints the result instead of running it. AI agents use it, with `al list --brief` or `--json`, to see what a name will do.
 
 Before a prompt, the shell compares a checksum of the files. If it changed, `al init` runs again, so added and removed names appear. Zsh also checks just before running a command.
 
@@ -130,6 +133,8 @@ The failures that were designed for:
 | A profile file is broken | Reports it and loads the default aliases only |
 | An alias name could break the shell | Leaves it out of `al init` and says so |
 | The repository moved on since your last sync | `al push` refuses until you sync |
+| A profile was removed on the other side | Sync asks before removing it here |
+| You edited a profile the repository did not change | Sync leaves your edit alone |
 | You say no to a sync | Nothing changes |
 
 ### Security
@@ -140,6 +145,9 @@ A saved command runs with your permissions, so these rules matter.
 - Defaults and `raw` parameters are shell code on purpose, and sync review shows them.
 - The web page listens on `127.0.0.1` only and refuses requests from other sites. It has no password, so other users on a shared machine could reach it while it runs.
 - Your own `git` handles sign-in, and Aliasly stores no tokens.
+- Importing shell aliases reads your config files and runs nothing.
+- An alias can run any command, so approving `al *` for an AI agent approves everything.
+- The installer checks each download against the release's checksums. If it cannot get them, it warns and installs unverified.
 
 ### Decisions
 
@@ -155,8 +163,8 @@ Each main choice has a price.
 
 ### Known gaps
 
-What version 0.2.0 does not do yet:
+What version 0.3.0 does not do yet:
 
-- Deleting a profile does not delete it from the repository or other computers.
-- Updates are not signed or checksum-verified.
-- Fish quoting is written but has not been tested in Fish.
+- Releases are not signed. Checksums catch a damaged download, not a tampered release.
+- Fish quoting is tested; automatic reload in Fish is not.
+- There are no per-project aliases yet.
