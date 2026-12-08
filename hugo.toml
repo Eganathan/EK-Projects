@@ -17,7 +17,7 @@ theme = "projectgrid"
       unsafe = true
 
 [outputs]
-  home = ["HTML", "RSS", "RECENT", "LLMS"]
+  home = ["HTML", "RSS", "RECENT", "LLMS", "SEARCH"]
   section = ["HTML", "RSS"]
 
 [services.rss]
@@ -34,3 +34,16 @@ theme = "projectgrid"
   baseName = "recent"
   isPlainText = true
   notAlternative = true
+
+[outputFormats.SEARCH]
+  mediaType = "application/json"
+  baseName = "search"
+  isPlainText = true
+  notAlternative = true
+
+# The header search reads /search.json from every site; this lets the local previews read each other.
+[server]
+  [[server.headers]]
+    for = "/search.json"
+    [server.headers.values]
+      Access-Control-Allow-Origin = "*"
