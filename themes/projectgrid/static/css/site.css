@@ -185,7 +185,7 @@
 .stat-grid dd { margin:2px 0 0; font-size:var(--ek-fs-h2); font-weight:800; font-variant-numeric:tabular-nums; }
 
 /* Home: catalogue list */
-.lang-filter select { appearance:none; background:var(--ek-panel); color:var(--ek-text); border:1px solid var(--ek-border); border-radius:10px; padding:9px 30px 9px 12px; font:inherit; font-size:var(--ek-fs-meta); cursor:pointer; }
+.lang-filter select { appearance:none; background:var(--ek-panel); color:var(--ek-text); border:1px solid var(--ek-field-border); border-radius:10px; padding:9px 30px 9px 12px; font:inherit; font-size:var(--ek-fs-meta); cursor:pointer; }
 .lang-filter select:focus-visible { outline:2px solid var(--ek-primary); outline-offset:2px; }
 .catalogue { border:1px solid var(--ek-border); border-radius:14px; background:var(--ek-panel); overflow:hidden; margin-top:16px; }
 .cat-head, .cat-row { display:grid; grid-template-columns:minmax(0,2.4fr) minmax(0,1.7fr) minmax(0,1.3fr) 104px 48px; gap:20px; align-items:center; padding:0 22px; }
