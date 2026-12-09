@@ -7,7 +7,7 @@ status: "live"
 ptype: "Web app you host yourself"
 period: "2026"
 github: "https://github.com/Eganathan/hopper"
-website: "https://url.eknath.dev/"
+website: "https://hop.eknath.dev/"
 source:
   visibility: "public"
   url: "https://github.com/Eganathan/hopper"
@@ -74,4 +74,4 @@ I built a password sign-in first, with two-step codes and attempt limits. Moving
 
 ## Where it stands
 
-My own copy runs at [url.eknath.dev](https://url.eknath.dev/). The setup guide has not yet been followed by someone starting from nothing, so expect a rough edge there.
+My own copy runs at [hop.eknath.dev](https://hop.eknath.dev/). The setup guide has not yet been followed by someone starting from nothing, so expect a rough edge there.
