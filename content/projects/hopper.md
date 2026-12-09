@@ -7,7 +7,7 @@ status: "live"
 ptype: "Web app you host yourself"
 period: "2026"
 github: "https://github.com/Eganathan/hopper"
-website: "https://hop.eknath.dev/"
+website: "https://url.eknath.dev/"
 source:
   visibility: "public"
   url: "https://github.com/Eganathan/hopper"
@@ -25,7 +25,7 @@ languages:
   - { name: "CSS", bytes: 6152 }
 actions:
   - label: "Set up your own"
-    url: "https://hop.eknath.dev/guide.html"
+    url: "https://github.com/Eganathan/hopper#set-up-your-own"
     external: true
   - label: "Source"
     url: "https://github.com/Eganathan/hopper"
