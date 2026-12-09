@@ -39,6 +39,16 @@ flow:
 
 I wanted short links for talks and notes that I could change later. My first version kept them in a file in the repository, which meant a commit for every link, and in the end I did not use it. Hopper keeps them in a Google Sheet.
 
+## What it looks like
+
+A visitor who opens the bare address can type a code or pick a public link.
+
+![The Hopper home page: a box to type a code, and a list of public links](/img/hopper/home.webp)
+
+The owner adds, edits and deletes links on a page that Google serves, with a QR button for slides.
+
+![The admin page: a form to add a link, and saved links with copy, edit, delete and QR buttons](/img/hopper/admin.webp)
+
 ## How it fits together
 
 {{< tool name="diagram" title="The parts of Hopper" direction="lr" caption="One Google script, deployed twice. The public address only reads; the admin page opens only for the owner." >}}
