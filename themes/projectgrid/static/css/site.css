@@ -341,3 +341,15 @@
 @keyframes pg-pulse { 0%,100% { box-shadow:inset 0 0 0 1px var(--ek-primary); } 50% { box-shadow:inset 0 0 0 1px var(--ek-primary), 0 0 0 4px color-mix(in srgb, var(--ek-primary) 22%, transparent); } }
 @media (min-width:900px) { .project-rail { top:92px; } }
 .project-actions > .ek-btn:first-child { border-color:transparent;background:var(--ek-button-fill);color:var(--ek-button-text); }
+
+/* Filter: a small icon button that opens a field (the top bar already has site search) */
+.project-toolbar .filter-pop { display:flex; align-items:center; gap:var(--ek-space-2); margin-left:auto; }
+.filter-toggle { display:inline-grid; place-items:center; width:40px; height:40px; border:0; border-radius:var(--ek-radius-pill); background:var(--ek-panel); color:var(--ek-primary); box-shadow:0 0 0 1px var(--ek-edge); cursor:pointer; }
+.filter-toggle:hover, .filter-toggle[aria-expanded="true"] { box-shadow:0 0 0 1px var(--ek-primary); }
+.filter-toggle:focus-visible { outline:2px solid var(--ek-primary); outline-offset:2px; }
+.filter-toggle svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.filter-pop input[data-search] { height:40px; width:min(240px,60vw); border:0; border-radius:var(--ek-radius-pill); padding:0 var(--ek-space-4); background:var(--ek-panel); color:var(--ek-text); font:inherit; font-size:var(--ek-fs-small); box-shadow:0 0 0 1px var(--ek-edge); }
+.filter-pop input[data-search]:focus-visible { outline:2px solid var(--ek-primary); outline-offset:2px; }
+.filter-pop input[hidden] { display:none; }
+@media(max-width:1100px){ .project-toolbar .filter-pop { margin-left:0; } }
+.lang-filter select { height:40px; border:0; border-radius:var(--ek-radius-pill); padding:0 34px 0 var(--ek-space-4); box-shadow:0 0 0 1px var(--ek-edge); }

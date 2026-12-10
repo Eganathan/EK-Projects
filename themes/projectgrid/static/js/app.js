@@ -19,10 +19,14 @@
     const empty = document.querySelector('[data-empty]');
     if (empty) empty.hidden = count > 0;
   };
+  const toggle = document.querySelector('[data-filter-toggle]');
+  const setOpen = open => { if (!input || !toggle) return; input.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); if (open) input.focus(); };
+  toggle?.addEventListener('click', () => setOpen(input.hidden));
+  input?.addEventListener('keydown', event => { if (event.key === 'Escape') { input.value = ''; update(); setOpen(false); toggle.focus(); } });
   input?.addEventListener('input', update);
   langSelect?.addEventListener('change', update);
   buttons.forEach(button => { button.addEventListener('click', () => { status = button.dataset.status; update(); }); });
-  document.querySelector('[data-reset]')?.addEventListener('click', () => { input.value = ''; status = 'all'; if (langSelect) langSelect.value = ''; update(); input.focus(); });
+  document.querySelector('[data-reset]')?.addEventListener('click', () => { input.value = ''; status = 'all'; if (langSelect) langSelect.value = ''; update(); setOpen(true); });
   if (input) update();
 })();
 // Count-up for the summary numbers (skipped for reduced motion).
