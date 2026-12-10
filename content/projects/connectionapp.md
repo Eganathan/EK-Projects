@@ -13,7 +13,6 @@ flow:
   - "Connect: two people meet and connect once, by QR code or link"
   - "Share: each picks which details to share, live or as a snapshot, with an optional end date"
   - "Stay connected: a changed number reaches everyone it is shared with, and sharing can be stopped at any time"
-draft: true
 ---
 
 A phone number, a job or a link is only an attribute of a connection, and it can change without losing the connection. ConnectionApp is built around that idea: **connect once, stay connected.**
