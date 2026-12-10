@@ -1,7 +1,7 @@
 ---
 title: "QRef: Skills"
 date: 2026-12-07
-description: "Four skills: how to think through one thing in ordered steps, with a check at each step. Each is a normal page and also a downloadable SKILL.md that an AI agent can use."
+description: "Seven skills: how to think through one thing in ordered steps, with a check at each step. Each is a normal page and also a downloadable SKILL.md that an AI agent can use."
 tags: ["skills", "agent-skills", "claude-code", "workflow", "hugo", "quickref"]
 status: "live"
 ptype: "Static reference site (one area of QuickRef)"
@@ -40,6 +40,9 @@ A cheatsheet answers "what was the command?". A skill answers "how do I do this 
 ## What is in it
 
 - **High-Level Design:** from a vague request to a design you can defend.
+- **Low-Level Design:** from that design to components, data, interfaces, flows and errors you can build.
+- **Test Strategy:** what to test, at which level, with what data, and when it is safe to ship.
+- **Android Testing:** an end-to-end test run on an emulator with Maestro.
 - **Problem Solving:** a way to work through a problem before touching code.
 - **Writing a Technical Article:** from a topic to a draft a reader can follow.
 - **Working with Keel:** a day of work in a Keel workspace, step by step.
@@ -52,8 +55,8 @@ The files follow the Agent Skills format. The name is lowercase with hyphens, th
 
 ## Only real skills are skills
 
-Cheatsheets used to be exported as skills too, with generic names. That was noise, so only these four are skills now. Cheatsheets are exported as plain Markdown.
+Cheatsheets used to be exported as skills too, with generic names. That was noise, so only these seven are skills now. Cheatsheets are exported as plain Markdown.
 
 ## Where it stands
 
-Live, four skills. Each skill is meant to earn its place by being used on real work, so the list grows slowly.
+Live, seven skills. Each skill is meant to earn its place by being used on real work, so the list grows slowly.
