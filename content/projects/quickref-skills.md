@@ -1,7 +1,7 @@
 ---
 title: "QRef: Skills"
 date: 2026-12-07
-description: "Thirteen skills: how to think through one thing in ordered steps, with a check at each step. Each is a normal page and also a downloadable SKILL.md that an AI agent can use."
+description: "Fourteen skills: how to think through one thing in ordered steps, with a check at each step. Each is a normal page and also a downloadable SKILL.md that an AI agent can use."
 tags: ["skills", "agent-skills", "claude-code", "workflow", "hugo", "quickref"]
 status: "live"
 ptype: "Static reference site (one area of QuickRef)"
@@ -46,6 +46,7 @@ A cheatsheet answers "what was the command?". A skill answers "how do I do this 
 - **Delivery and Release:** from reviewed work to live, in order, with a way back.
 - **Writing a Spec or a Skill:** how to write a new standard, decide which form it needs, try it on a real case, test it and keep it up to date.
 - **Tools: Using the Site (for agents):** for AI agents: show a user a chart, diagram or decision with the tools at tools.eknath.dev, and say what was checked. A draft.
+- **Building a Browser Tool:** a small tool that works on a file you choose, entirely on your device, with a test that proves nothing is uploaded.
 - **Building a Link Tool:** adding a small online tool that people can edit and agents can fill from a link, using the Link Tool Spec.
 - **Test Strategy:** what to test, at which level, with what data, and when it is safe to ship.
 - **Android Testing:** an end-to-end test run on an emulator with Maestro.
@@ -61,8 +62,8 @@ The files follow the Agent Skills format. The name is lowercase with hyphens, th
 
 ## Only real skills are skills
 
-Cheatsheets used to be exported as skills too, with generic names. That was noise, so only these thirteen are skills now. Cheatsheets are exported as plain Markdown.
+Cheatsheets used to be exported as skills too, with generic names. That was noise, so only these fourteen are skills now. Cheatsheets are exported as plain Markdown.
 
 ## Where it stands
 
-Live, thirteen skills. Each skill is meant to earn its place by being used on real work, so the list grows slowly.
+Live, fourteen skills. Each skill is meant to earn its place by being used on real work, so the list grows slowly.
