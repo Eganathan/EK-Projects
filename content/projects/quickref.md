@@ -55,7 +55,7 @@ Every developer keeps notes for "how did that go again". I kept mine in one plac
 
 ```text
 content/
-  programming/ tools/ platforms/ ai/ math/   43 cheatsheets
+  programming/ tools/ platforms/ ai/ math/   48 cheatsheets
   skills/                                    14 skills
   trove/                                     entries, each with a reason
         │  front matter: title, description, tags (and for the Trove: kind, link, why)
