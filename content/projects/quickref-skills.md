@@ -1,7 +1,7 @@
 ---
 title: "QRef: Skills"
 date: 2026-12-07
-description: "Eleven skills: how to think through one thing in ordered steps, with a check at each step. Each is a normal page and also a downloadable SKILL.md that an AI agent can use."
+description: "Twelve skills: how to think through one thing in ordered steps, with a check at each step. Each is a normal page and also a downloadable SKILL.md that an AI agent can use."
 tags: ["skills", "agent-skills", "claude-code", "workflow", "hugo", "quickref"]
 status: "live"
 ptype: "Static reference site (one area of QuickRef)"
@@ -44,6 +44,7 @@ A cheatsheet answers "what was the command?". A skill answers "how do I do this 
 - **Low-Level Design:** from that design to components, data, interfaces, flows and errors you can build.
 - **Code Review:** how to review one change, with comments sorted by how much they matter.
 - **Delivery and Release:** from reviewed work to live, in order, with a way back.
+- **Using the Tools Site:** for AI agents: show a user a chart, diagram or decision with the tools at tools.eknath.dev, and say what was checked. A draft.
 - **Writing a Tool:** adding a small online tool that people can edit and agents can fill from a link, using the Tool Spec.
 - **Test Strategy:** what to test, at which level, with what data, and when it is safe to ship.
 - **Android Testing:** an end-to-end test run on an emulator with Maestro.
@@ -59,8 +60,8 @@ The files follow the Agent Skills format. The name is lowercase with hyphens, th
 
 ## Only real skills are skills
 
-Cheatsheets used to be exported as skills too, with generic names. That was noise, so only these eleven are skills now. Cheatsheets are exported as plain Markdown.
+Cheatsheets used to be exported as skills too, with generic names. That was noise, so only these twelve are skills now. Cheatsheets are exported as plain Markdown.
 
 ## Where it stands
 
-Live, eleven skills. Each skill is meant to earn its place by being used on real work, so the list grows slowly.
+Live, twelve skills. Each skill is meant to earn its place by being used on real work, so the list grows slowly.
