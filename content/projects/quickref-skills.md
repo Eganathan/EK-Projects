@@ -45,7 +45,7 @@ A cheatsheet answers "what was the command?". A skill answers "how do I do this 
 - **Code Review:** how to review one change, with comments sorted by how much they matter.
 - **Delivery and Release:** from reviewed work to live, in order, with a way back.
 - **Writing a Spec or a Skill:** how to write a new standard, decide which form it needs, try it on a real case, test it and keep it up to date.
-- **Using the Tools Site:** for AI agents: show a user a chart, diagram or decision with the tools at tools.eknath.dev, and say what was checked. A draft.
+- **Tools: Using the Site (for agents):** for AI agents: show a user a chart, diagram or decision with the tools at tools.eknath.dev, and say what was checked. A draft.
 - **Building a Link Tool:** adding a small online tool that people can edit and agents can fill from a link, using the Link Tool Spec.
 - **Test Strategy:** what to test, at which level, with what data, and when it is safe to ship.
 - **Android Testing:** an end-to-end test run on an emulator with Maestro.
