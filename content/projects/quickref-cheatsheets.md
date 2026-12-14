@@ -39,12 +39,12 @@ A cheatsheet is for the moment you know the thing but have forgotten the exact w
 
 ## What is in it
 
-48 cheatsheets in five groups:
+52 cheatsheets in five groups:
 
 | Group | Pages | Examples |
 |---|---|---|
 | Languages | 10 | Go, Java, Kotlin, Python, Rust, C, C++ |
-| Command-line tools | 17 | Git, Docker, curl, jq, Vim, tmux, Lynx |
+| Command-line tools and web reference | 21 | Git, Docker, curl, jq, Vim, HTTP status codes, ports |
 | Platforms and bots | 5 | Android, web development, Telegram bots, Zoho Cliq bots |
 | AI | 5 | Claude CLI, Gemini CLI, prompt engineering |
 | Mathematics | 11 | Statistics, matrices, pre-calculus |
