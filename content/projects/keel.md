@@ -16,11 +16,11 @@ stack:
   - group: "Core"
     items: ["Python 3.11+", "JSON Schema (the specification is the product)", "Files in a hidden .keel/ folder, one file per item"]
   - group: "Agent interface"
-    items: ["MCP server (41 tools)", "Claude Code hooks (stop, notification, failure, permission) and slash commands", "Markdown skills and an agent guide"]
+    items: ["MCP server (45 tools)", "Claude Code hooks (stop, notification, failure, permission) and slash commands", "Markdown skills and an agent guide"]
   - group: "People interface"
     items: ["CLI", "Local web page (standard library HTTP server, plain JavaScript)", "Telegram"]
   - group: "Quality"
-    items: ["pytest (850+ tests)", "ruff and mypy strict", "A browser check with Playwright"]
+    items: ["pytest (1,100+ tests)", "ruff and mypy strict", "A browser check with Playwright"]
 languages:
   - { name: "Python", bytes: 679139 }
   - { name: "JavaScript", bytes: 114902 }
@@ -37,7 +37,7 @@ flow:
   - "keel init makes a .keel/ folder in your project: todos, RCAs, releases, a changelog, docs"
   - "An AI agent reads the briefing at session start and works through the MCP tools or the same CLI"
   - "Every change is validated against a workflow, so a refused move says which rule failed"
-  - "Repeated work is saved as an action: a Markdown file and a script you approve once"
+  - "Repeated work is saved as an action: a Markdown file and a script, run with or without an agent"
   - "Claude Code can ping your phone on Telegram when it stops, and your reply continues the session"
 ---
 
@@ -67,10 +67,11 @@ Agent (Claude Code, others)                  Person
 
 ## What is in it
 
-- **A specification first.** The schemas in `spec/` define every file, and 41 tool definitions are what the MCP server registers its tools from. Contract tests keep code, examples and specs in agreement.
+- **A specification first.** The schemas in `spec/` define every file, and 45 tool definitions are what the MCP server registers its tools from. Contract tests keep code, examples and specs in agreement.
 - **Workflows with rules.** A todo cannot reach testing without a changelog entry, if you ask for that. A refused move names the rule.
 - **A briefing that costs little.** Session start loads what is in flight inside a token budget, and the default list view returns only an id, title, state and parent.
-- **Actions.** Any repeated chore becomes a Markdown file plus a script. Nothing runs until a person approves the exact files, and changing either file switches it off again. Approved actions appear as Claude Code slash commands.
+- **Actions.** Any repeated chore becomes a Markdown file plus a script. An action your agent saves is ready at once; one added or edited by hand waits until you approve the exact files. Approved actions appear as Claude Code slash commands.
+- **Run it without an agent.** A Controls page and `keel run` start a saved action or a local server, show what is running and stop it. Actions and skills can be switched off, and what you switch off the agent cannot switch back on.
 - **Listeners.** An action can answer events (a move, an add) and warn or block, such as a stacking guard that warns (or refuses) when two or more items of a project already wait in testing.
 - **Telegram for Claude Code.** One command sets it up once for every project. When Claude Code stops, needs permission or fails, a message arrives on the phone with Claude's reply formatted properly, and a reply continues the same session. Your message gets 👀 when it arrives and 👌 when it reaches Claude, the chat shows "typing" while Claude works, and a project is addressed by replying to its message or `@project`. Keel only takes what is meant for it, so another tool on the chat is left alone. It waits for a reply only while you are away, never holds the terminal hostage, offers Allow and Deny buttons for permission prompts, keeps a small log of what it did (`keel log`), takes messages while Claude is working (`/stop` halts it), shows one progress message while you are away, holds the Mac awake while it waits, and can give each project its own topic in a Telegram group, linked with a one-time code.
 - **Safety by design.** Agents cannot delete, never see secret values (only `env:NAME` references), and send messages only after a preview.
@@ -81,6 +82,6 @@ It is not a hosted service, and it has no accounts. It is local first, one write
 
 ## Where it stands
 
-The alphas are on PyPI. Newest: a `find_tool` search (say the task, get the tool, also from lists such as the Tools site), `keel setup --guided`, `keel permissions`, and an Extensions page in the web UI. Next up are more Claude Code hooks, rules loaded at session start and a Stop guard (so agents use Keel without being asked), and a way for Keel to offer to report its own errors as issues, with your consent.
+The alphas are on PyPI (0.1.0a7 on 14 December 2026). New in it: work recorded automatically when an agent stops, a much shorter tool list, the Controls page with local servers you can stop, and switches for actions and skills. Next: more Claude Code hooks, rules loaded at session start, and a way for Keel to offer to report its own errors as issues, with your consent.
 
 Install it with `uv tool install --prerelease allow "keelhq[mcp]"`, then run `keel init --preset tracker` in a project and `keel agent-guide` to see what an agent sees.
