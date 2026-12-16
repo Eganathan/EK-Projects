@@ -12,7 +12,7 @@ website: "https://dhanika.eknath.dev/"
 source:
   visibility: "public"
   url: "https://github.com/Eganathan/Dhanika-CMP"
-  note: "Apache License 2.0. Not in the app stores."
+  note: "All rights reserved: read the code, but ask before reusing it. Not in the app stores."
 stack:
   - group: "App"
     items: ["Kotlin 2.5.0", "Compose Multiplatform 1.13.0", "Navigation Compose 2.10.0", "Koin 4.2.2"]
@@ -146,7 +146,7 @@ It is in daily development and not in any app store. This is how far each platfo
 Apart from a first look at the components, none of this exists yet. It is the plan, in no fixed order:
 
 - **Google Sheets as an optional backend.** Your transactions in a sheet you own, so your devices can share them and you can open them as a spreadsheet. The app stays usable without it. [Hopper](/projects/hopper/) already keeps its links this way, and I want to build on what I learned there.
-- **The components on [design.eknath.dev](https://design.eknath.dev/).** Each with a preview to play with and code to copy. An [early overview](https://design.eknath.dev/compose/) with the live gallery is there already.
+- **The components on [design.eknath.dev](https://design.eknath.dev/).** Each with a preview to play with and how it is used. An [early overview](https://design.eknath.dev/compose/) with the live gallery is there already.
 - **A Compose Multiplatform template.** The form rules, the modules and the layout for every screen size, ready for the next app.
 - **A first release for phones.** This needs signing keys and tests on real devices.
 
