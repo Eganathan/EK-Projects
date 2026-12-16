@@ -43,7 +43,7 @@ I wanted short links for talks and notes that I could change later. My first ver
 
 A visitor who opens the bare address can type a code or pick a public link. Each public link has a QR button, to open it on a phone.
 
-![The Hopper home page: a box to type a code, and a list of public links](/img/hopper/home.webp)
+![The Hopper home page: a box to type a code, and a list of public links, one with its QR code open](/img/hopper/home.webp)
 
 The owner adds, edits and deletes links on a page that Google serves, with a QR code to put on a slide or a poster. The QR codes are drawn in the page, so the link isn't sent to another site.
 
@@ -59,6 +59,39 @@ Owner -> Admin page: signed in to Google
 Admin page -> Sheet: add, edit, delete
 {{< /tool >}}
 
+## The data
+
+Everything is in one Google Sheet with two tabs, so I can read it, fix it or take it elsewhere without Hopper.
+
+| Tab | What a row holds | Who writes it |
+|---|---|---|
+| Links | code, address, title, public (yes or no) | The admin page, or me by hand |
+| `audit` | when, and what was added, changed or deleted | The script, after every change. It keeps the last 500 |
+
+Reading and writing take different paths:
+
+| | Where it goes | Who can do it |
+|---|---|---|
+| Open a public link | The copy on the site | Anyone |
+| Open any other link | The public script, which answers for that one code | Anyone who knows the code |
+| Add, change or delete | The admin script, then the sheet, then the audit tab | Only the owner |
+
+A write takes a lock first, so two changes at once can't overwrite each other. The script checks for the owner again before every change, accepts only web addresses, and won't replace an existing code unless asked.
+
+## Making it faster
+
+My design had a rule written down before I built it: ask Google every time, and change that if a first visit takes more than about 1.5 seconds. So I measured it.
+
+| Where the answer comes from | Time | What it costs |
+|---|---|---|
+| The Google script | 2.2 to 2.8 seconds | Nothing extra, and always up to date |
+| The sheet published by Google as CSV | 1.0 to 1.5 seconds | An extra tab to set up, and a few minutes behind |
+| **A copy on the site, made at each publish** | **Under 0.3 seconds** | A change waits for the next publish |
+
+The CSV was faster, but still a wait you notice. The copy won, and it holds only the links marked public. The page asks the script at the same time, so a link that isn't in the copy still opens.
+
+I also dropped a timer that would publish every hour, because most hours nothing has changed. Publishing starts by hand, or the script can start it after a change.
+
 ## Decisions
 
 The choices that shaped it are these.
@@ -68,9 +101,8 @@ The choices that shaped it are these.
 | A Google Sheet as the database | Anyone can read and fix it, and there is nothing to run | Google takes two to three seconds to answer |
 | The public script only reads | A visitor has nothing to attack that writes | The admin page lives on a Google address |
 | Google signs the owner in | No password of its own to store, guess or leak | It depends on that account's two-step sign-in |
+| Every change goes in an audit tab | I can see what changed and when, without a separate log | One more write for each change |
 | A copy of only the public links on the site | Those open at once, and the full list stays private | A change reaches the copy at the next publish; other links wait for Google |
-
-At first there was no copy at all, and every first visit waited for Google. I changed that after measuring it. Publishing can be started by hand, or by the script after each change.
 
 I built a password sign-in first, with two-step codes and attempt limits. Moving the admin page behind Google removed all of it, which was the better answer.
 
