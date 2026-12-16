@@ -31,8 +31,8 @@ actions:
     url: "https://github.com/Eganathan/hopper"
     external: true
 flow:
-  - "A visitor opens yoursite/talk and the page asks your script where it goes"
-  - "The public script answers for that one code, and can only read"
+  - "A visitor opens yoursite/talk, and a public link opens at once from a copy on the site"
+  - "For any other link the page asks your public script, which answers for that one code and can only read"
   - "You add and change links on an admin page that Google serves to your account alone"
   - "The device remembers what it has seen, so a repeat visit does not wait"
 ---
@@ -41,11 +41,11 @@ I wanted short links for talks and notes that I could change later. My first ver
 
 ## What it looks like
 
-A visitor who opens the bare address can type a code or pick a public link.
+A visitor who opens the bare address can type a code or pick a public link. Each public link has a QR button, to open it on a phone.
 
 ![The Hopper home page: a box to type a code, and a list of public links](/img/hopper/home.webp)
 
-The owner adds, edits and deletes links on a page that Google serves, with a QR button for slides.
+The owner adds, edits and deletes links on a page that Google serves, with a QR code to put on a slide or a poster. The QR codes are drawn in the page, so the link isn't sent to another site.
 
 ![The admin page: a form to add a link, and saved links with copy, edit, delete and QR buttons](/img/hopper/admin.webp)
 
@@ -53,7 +53,7 @@ The owner adds, edits and deletes links on a page that Google serves, with a QR 
 
 {{< tool name="diagram" title="The parts of Hopper" direction="lr" caption="One Google script, deployed twice. The public address only reads; the admin page opens only for the owner." >}}
 Visitor -> Site: opens /talk
-Site -> Public script: where does talk go?
+Site -> Public script: where does talk go, if it is not in the copy?
 Public script -> Sheet: read only
 Owner -> Admin page: signed in to Google
 Admin page -> Sheet: add, edit, delete
@@ -65,10 +65,12 @@ The choices that shaped it are these.
 
 | Decision | Why | Cost |
 |---|---|---|
-| A Google Sheet as the database | Anyone can read and fix it, and there is nothing to run | Google takes a few seconds to answer |
+| A Google Sheet as the database | Anyone can read and fix it, and there is nothing to run | Google takes two to three seconds to answer |
 | The public script only reads | A visitor has nothing to attack that writes | The admin page lives on a Google address |
 | Google signs the owner in | No password of its own to store, guess or leak | It depends on that account's two-step sign-in |
-| No copy of the links on the site | The full list stays private, and edits apply at once | A first visit waits for Google |
+| A copy of only the public links on the site | Those open at once, and the full list stays private | A change reaches the copy at the next publish; other links wait for Google |
+
+At first there was no copy at all, and every first visit waited for Google. I changed that after measuring it. Publishing can be started by hand, or by the script after each change.
 
 I built a password sign-in first, with two-step codes and attempt limits. Moving the admin page behind Google removed all of it, which was the better answer.
 
