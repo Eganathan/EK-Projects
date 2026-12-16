@@ -319,6 +319,7 @@
 .cover::after { content:""; position:absolute; inset:0; background:radial-gradient(120% 90% at 18% 0%, rgb(255 255 255 / .3), transparent 58%); }
 .cover-md { width:52px; height:52px; border-radius:var(--ek-radius-m); font-size:22px; }
 .cover-lg { width:72px; height:72px; border-radius:var(--ek-radius-l); font-size:32px; box-shadow:0 16px 32px -16px var(--ca); }
+.cover-icon { background:none;object-fit:contain; }
 .cat-main { display:flex; gap:16px; align-items:flex-start; }
 .cat-text { min-width:0; }
 .project-title-row { display:flex; align-items:center; gap:18px; margin-top:8px; }

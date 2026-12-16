@@ -23,6 +23,7 @@ date: 2025-01-07
 description: "A concise description of the project"
 tags: ["kotlin", "android"]
 status: "in-progress"
+icon: "/img/project/logo.svg"  # optional, a square logo shown instead of the letter tile
 thumbnail: "/images/project-thumb.jpg"  # optional
 website: "https://project.example.com"  # optional
 github: "https://github.com/username/repo"  # optional

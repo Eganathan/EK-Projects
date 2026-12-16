@@ -1,5 +1,6 @@
 ---
 title: "Dhanika CMP - Know What Is Left to Spend"
+icon: "/img/dhanika-cmp/logo.svg"
 date: 2026-12-16
 description: "A private money app for Android, iOS, desktop and the web from one Kotlin codebase. Shows what is left to spend this month and this week, keeps accounts, budgets and tags, and sends nothing anywhere. Try it in a browser."
 tags: ["budget", "finance", "privacy", "offline-first", "kotlin-multiplatform", "compose-multiplatform", "room", "android", "ios"]
@@ -11,7 +12,7 @@ website: "https://dhanika.eknath.dev/"
 source:
   visibility: "public"
   url: "https://github.com/Eganathan/Dhanika-CMP"
-  note: "No licence yet, so please read it but ask before reusing it. Not in the app stores."
+  note: "Apache License 2.0. Not in the app stores."
 stack:
   - group: "App"
     items: ["Kotlin 2.5.0", "Compose Multiplatform 1.13.0", "Navigation Compose 2.10.0", "Koin 4.2.2"]
@@ -142,11 +143,11 @@ It is in daily development and not in any app store. This is how far each platfo
 
 ## What is next
 
-None of this exists yet. It is the plan, in no fixed order:
+Apart from a first look at the components, none of this exists yet. It is the plan, in no fixed order:
 
 - **Google Sheets as an optional backend.** Your transactions in a sheet you own, so your devices can share them and you can open them as a spreadsheet. The app stays usable without it. [Hopper](/projects/hopper/) already keeps its links this way, and I want to build on what I learned there.
-- **The components on [design.eknath.dev](https://design.eknath.dev/).** Each with a preview to play with and code to copy. Until then, the [component gallery](https://dhanika.eknath.dev/#components) shows them.
+- **The components on [design.eknath.dev](https://design.eknath.dev/).** Each with a preview to play with and code to copy. An [early overview](https://design.eknath.dev/compose/) with the live gallery is there already.
 - **A Compose Multiplatform template.** The form rules, the modules and the layout for every screen size, ready for the next app.
-- **A first release for phones.** This needs a licence for the source, signing keys and tests on real devices.
+- **A first release for phones.** This needs signing keys and tests on real devices.
 
 Smaller ideas and known problems are in the [GitHub issues](https://github.com/Eganathan/Dhanika-CMP/issues), where you can also report one.
