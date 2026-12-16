@@ -30,7 +30,7 @@ flow:
   - "Export an encrypted backup when you want to move or keep your data"
 ---
 
-> **Archived (December 2026).** No longer maintained, and its hosted site is offline. The source stays public on GitHub.
+> **Archived (December 2026).** No longer maintained, and its hosted site is offline. The source stays public on GitHub. The app that came after it is [Dhanika CMP](/projects/dhanika-cmp/), for phones, desktop and the web.
 
 I was tracking money in online sheets, and some friends found it hard to *see* where theirs was going. Dhanika is the tool I built for us: enter transactions quickly, and the charts answer "what is draining the budget and what is not".
 
@@ -65,7 +65,7 @@ The same idea exists in three builds, each a way to learn something:
 | Build | Stack | Data | Source |
 | --- | --- | --- | --- |
 | **Dhanika** (this page) | Vanilla JS, Bootstrap, Chart.js | Browser only | [Public](https://github.com/Eganathan/Dhanika) |
-| **Dhanika-CMP** | Kotlin Multiplatform, Room (Android, iOS, Desktop) | On device | [Public](https://github.com/Eganathan/Dhanika-CMP) |
+| **[Dhanika CMP](/projects/dhanika-cmp/)** | Kotlin Multiplatform, Room (Android, iOS, desktop, web) | On device | [Public](https://github.com/Eganathan/Dhanika-CMP) |
 | **DhanikaPlus** | Next.js, React, TypeScript, Radix UI, Tailwind, AWS Amplify | Amplify cloud data | Private |
 
 ## Honest notes
