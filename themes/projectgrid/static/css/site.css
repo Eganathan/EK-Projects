@@ -240,7 +240,7 @@
 .timeline::before { content:""; position:absolute; left:13px; top:14px; bottom:14px; width:2px; background:var(--ek-border); }
 .timeline li { position:relative; display:flex; gap:14px; align-items:flex-start; padding:0 0 16px; }
 .timeline li:last-child { padding-bottom:0; }
-.timeline-num { position:relative; z-index:1; flex:none; width:28px; height:28px; border-radius:50%; background:var(--ek-primary); color:var(--ek-button-text); display:grid; place-items:center; font-size:var(--ek-fs-meta); font-weight:800; }
+.timeline-num { position:relative; z-index:1; flex:none; width:28px; height:28px; border-radius:50%; background:var(--ek-button-fill); color:var(--ek-button-text); display:grid; place-items:center; font-size:var(--ek-fs-meta); font-weight:800; }
 .timeline p { margin:3px 0 0; font-size:var(--ek-fs-body); line-height:1.7; }
 
 .layers { list-style:none; margin:0; padding:0; display:grid; gap:0; }
