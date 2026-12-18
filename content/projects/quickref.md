@@ -1,5 +1,6 @@
 ---
 title: "QuickRef - Cheatsheets, Skills and a Trove"
+icon: "/img/quickref/logo.svg"
 date: 2026-12-07
 description: "One site for three kinds of reference: cheatsheets to look things up, skills to follow step by step, and a trove of other people's work worth coming back to. Markdown in, a fast static site out."
 tags: ["quickref", "cheatsheets", "skills", "trove", "documentation", "hugo", "markdown", "agent-skills"]

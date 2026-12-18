@@ -1,5 +1,6 @@
 ---
 title: "QRef: Skills"
+icon: "/img/quickref/logo.svg"
 date: 2026-12-07
 description: "Fourteen skills: how to think through one thing in ordered steps, with a check at each step. Each is a normal page and also a downloadable SKILL.md that an AI agent can use."
 tags: ["skills", "agent-skills", "claude-code", "workflow", "hugo", "quickref"]

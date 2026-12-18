@@ -1,5 +1,6 @@
 ---
 title: "QRef: Cheatsheets"
+icon: "/img/quickref/logo.svg"
 date: 2026-12-07
 description: "43 refreshers on languages, command-line tools, platforms, AI and maths. Commands and syntax in one vertical page, separated by clear headings, with copy buttons on every code block."
 tags: ["cheatsheets", "reference", "hugo", "markdown", "developer-tools", "quickref"]

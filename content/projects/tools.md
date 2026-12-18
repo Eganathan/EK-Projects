@@ -1,5 +1,6 @@
 ---
 title: "Tools - Open a link, see the answer"
+icon: "/img/tools/logo.svg"
 date: 2026-12-07
 description: "21 small tools (checklist, charts, diagrams, a palette, a report) that fill themselves in from a link. A person opens the link; an AI agent builds it. Every tool is also a plain function you can run from the command line."
 tags: ["tools", "ai-agents", "hugo", "javascript", "visualisation", "design-system"]

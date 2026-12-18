@@ -1,5 +1,6 @@
 ---
 title: "QRef: Trove"
+icon: "/img/quickref/logo.svg"
 date: 2026-12-07
 description: "Talks, playlists, videos, fonts, palettes and tools made by other people, kept because they were useful. Every entry says why. Videos play on the page only after you press play."
 tags: ["trove", "curation", "bookmarks", "hugo", "markdown", "quickref"]

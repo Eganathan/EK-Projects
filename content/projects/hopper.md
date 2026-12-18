@@ -1,5 +1,6 @@
 ---
 title: "Hopper - Short Links in Your Own Google Sheet"
+icon: "/img/hopper/logo.svg"
 date: 2026-12-09
 description: "Short links on your own domain, kept in a Google Sheet. A static site forwards, one Google script reads and writes, and only your Google account can change anything. Open source."
 tags: ["short-links", "google-apps-script", "google-sheets", "github-pages", "javascript", "open-source"]
