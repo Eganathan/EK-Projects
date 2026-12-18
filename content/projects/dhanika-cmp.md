@@ -84,7 +84,7 @@ On phones there are also Home Screen widgets that you put together yourself, app
 
 Dhanika works without an account. To use the same data on your phone and your computer, connect a Google Sheet that belongs to you: Dhanika keeps a copy of your transactions, categories and accounts there, in plain tabs you can read and change.
 
-- **Set up once, in four steps:** make a copy of the Dhanika sheet, deploy its script, choose **Dhanika > Connect a device**, and paste the code into the app.
+- **Set up once, in four steps:** make a copy of the Dhanika sheet, deploy its script and copy its address, choose **Dhanika > Connect a device** and paste the address, then paste the code it shows into the app.
 - **Sync** happens when you open or leave the app and a few seconds after a change, or when you press **Sync now**.
 - **Nothing is lost** when a sync stops halfway or a device is offline: changes wait and go with the next sync.
 - **No server of mine** is involved. The app talks to your sheet's script, and the script only answers with your secret key.
