@@ -47,9 +47,9 @@ Every developer keeps notes for "how did that go again". I kept mine in one plac
 
 ## The three parts
 
-- **[QRef: Cheatsheets](/projects/quickref-cheatsheets/)** is for looking things up in a minute: Docker, Git, Go, regular expressions, statistics.
-- **[QRef: Skills](/projects/quickref-skills/)** is for doing a thing step by step, as a person or as an AI agent: high-level and low-level design, API design, test strategy, code review, delivery, building a link tool, building a browser tool, writing a spec or a skill, using the Tools site, problem solving, technical writing.
-- **[QRef: Trove](/projects/quickref-trove/)** is a shelf of other people's work worth coming back to: talks, playlists, fonts, palettes. Each entry says why it is on the shelf.
+- **[QRef: Cheatsheets](/quickref-cheatsheets/)** is for looking things up in a minute: Docker, Git, Go, regular expressions, statistics.
+- **[QRef: Skills](/quickref-skills/)** is for doing a thing step by step, as a person or as an AI agent: high-level and low-level design, API design, test strategy, code review, delivery, building a link tool, building a browser tool, writing a spec or a skill, using the Tools site, problem solving, technical writing.
+- **[QRef: Trove](/quickref-trove/)** is a shelf of other people's work worth coming back to: talks, playlists, fonts, palettes. Each entry says why it is on the shelf.
 
 ## Architecture
 

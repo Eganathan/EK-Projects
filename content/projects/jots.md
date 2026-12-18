@@ -68,7 +68,7 @@ A small, regular REST surface under `/server/JotServerApp/jots`:
 
 ## What it was for
 
-Jots was the smallest app that still needs real CRUD, listing and a REST contract, which made it a fair test of Catalyst's serverless Java functions plus a static client. The routing, validation, DTOs and error handling were all hand-written, which is the same plumbing I later tried to remove with [NoCodeREST](/projects/nocoderest/).
+Jots was the smallest app that still needs real CRUD, listing and a REST contract, which made it a fair test of Catalyst's serverless Java functions plus a static client. The routing, validation, DTOs and error handling were all hand-written, which is the same plumbing I later tried to remove with [NoCodeREST](/nocoderest/).
 
 ## Status
 

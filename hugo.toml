@@ -47,3 +47,7 @@ theme = "projectgrid"
     for = "/search.json"
     [server.headers.values]
       Access-Control-Allow-Origin = "*"
+
+# Short addresses: projects.eknath.dev/dhanika-cmp/, not /projects/dhanika-cmp/
+[permalinks]
+  projects = "/:contentbasename/"

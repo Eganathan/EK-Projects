@@ -46,7 +46,7 @@ flow:
 
 Most money apps tell me what I have already spent. The question I ask in a shop is another one: what is left? Dhanika CMP answers that first, for the month and for this week, and keeps all of it on my device.
 
-It is a new app. The first [Dhanika](/projects/dhanika/) was a web page in plain JavaScript and is archived. "CMP" stands for Compose Multiplatform, which draws the same screens on Android, iOS, desktop and the web from one Kotlin codebase.
+It is a new app. The first [Dhanika](/dhanika/) was a web page in plain JavaScript and is archived. "CMP" stands for Compose Multiplatform, which draws the same screens on Android, iOS, desktop and the web from one Kotlin codebase.
 
 ## One app on every screen
 

@@ -54,7 +54,7 @@ I wanted one place where an AI agent could hand me a finished picture instead of
 ## How a link works
 
 ```text
-https://tools.eknath.dev/tools/pie-chart/#data=Done%3D5%0APending%3D3&mode=present
+https://tools.eknath.dev/pie-chart/#data=Done%3D5%0APending%3D3&mode=present
                                            └── the values live after #, so they stay in the browser
 ```
 
