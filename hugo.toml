@@ -50,4 +50,4 @@ theme = "projectgrid"
 
 # Short addresses: projects.eknath.dev/dhanika-cmp/, not /projects/dhanika-cmp/
 [permalinks]
-  projects = "/:contentbasename/"
+  projects = "/:filename/"
