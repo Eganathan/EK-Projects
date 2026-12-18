@@ -145,7 +145,7 @@ It is in daily development and not in any app store. This is how far each platfo
 
 Apart from a first look at the components, none of this exists yet. It is the plan, in no fixed order:
 
-- **Google Sheets as an optional backend.** Your transactions in a sheet you own, so your devices can share them and you can open them as a spreadsheet. The app stays usable without it. [Hopper](/projects/hopper/) already keeps its links this way, and I want to build on what I learned there.
+- **Google Sheets as an optional backend.** Your transactions in a sheet you own, so your devices can share them and you can open them as a spreadsheet. The app stays usable without it. It is built and I am trying it on my own sheet. It isn't in the published app yet. [Hopper](/projects/hopper/) keeps its links in a sheet too, and this builds on what I learned there.
 - **The components on [design.eknath.dev](https://design.eknath.dev/).** Each with a preview to play with and how it is used. An [early overview](https://design.eknath.dev/compose/) with the live gallery is there already.
 - **A Compose Multiplatform template.** The form rules, the modules and the layout for every screen size, ready for the next app.
 - **A first release for phones.** This needs signing keys and tests on real devices.
