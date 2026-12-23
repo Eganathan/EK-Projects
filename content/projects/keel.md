@@ -21,7 +21,7 @@ stack:
   - group: "People interface"
     items: ["CLI", "Local web page (standard library HTTP server, plain JavaScript)", "Telegram"]
   - group: "Quality"
-    items: ["pytest (1,200+ tests)", "ruff and mypy strict", "A browser check with Playwright"]
+    items: ["pytest (1,400+ tests)", "ruff and mypy strict", "A browser check with Playwright"]
 languages:
   - { name: "Python" }
   - { name: "JavaScript" }
@@ -122,9 +122,9 @@ The test was small: one tiny project, two kinds of task, three runs each.
 
 ## The crew
 
-The **crew** is a set of agents that run without a window and work the jobs you give them. `keel ask @web fix the login page` queues a job for the project `web`. An agent commits on your computer, cannot push, and asks you only when it must. That much is in 0.1.0a8.
+The **crew** is a set of agents that run without a window and work the jobs you give them. `keel ask @web fix the login page` queues a job for the project `web`. An agent commits on your computer, cannot push, and asks you only when it must.
 
-The rest of this section is **not on PyPI yet**. In the web page you type a job and choose how it is worked:
+In the web page you type a job and choose how it is worked:
 
 | Choice | What happens |
 |---|---|
@@ -136,6 +136,8 @@ The rest of this section is **not on PyPI yet**. In the web page you type a job 
 | Design | As Plan, with a designer, for something you will look at |
 
 **Write** is newer than the Crew screenshot above, so the picture does not show it.
+
+A workspace can name its own command for checking or serving a project. Those commands travel with Git, so Keel shows each one and runs it only after you allow it on your computer.
 
 You watch each step, answer questions, approve or stop. **Try it** serves the finished project on your computer. **Ship** checks the work and pushes it when you click. You can rate a job from 1 to 5, and your words go to that project's next jobs.
 
@@ -180,7 +182,8 @@ Keel is an alpha. Each alpha is on [PyPI](https://pypi.org/project/keelhq/):
 | 0.1.0a6 | 7 Dec 2026 | One Telegram topic per project, `find_tool` to find a tool by task, and a permissions step |
 | 0.1.0a7 | 14 Dec 2026 | The Controls page, automatic recording and the short tool list |
 | 0.1.0a8 | 23 Dec 2026 | The first crew, the guard, Smriti in the briefing, private workspaces and `keel usage` |
+| 0.1.0a9 | 23 Dec 2026 | The crew as a team, the Crew and Library pages, a writer, `@` names, Try it and Ship, `keel compact` and `keel shot`, a faster web page and four security fixes |
 
-Since then, and not on PyPI yet: the crew as a team, the Crew and Library pages, a writer for articles and documents, `@` names, Try it and Ship, `keel shot` to photograph a local page, `keel compact` to archive old items, and a faster web page. There is no date for the next alpha or a stable release.
+There is no date for the next alpha or a stable release.
 
 Install it with `uv tool install --prerelease allow "keelhq[mcp]"`. Then run `keel init --preset tracker` in a project, and `keel agent-guide` to see what an agent sees.
