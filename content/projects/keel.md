@@ -69,7 +69,7 @@ Thanks to **Adit Lal**, whose [Ronin Crew](https://ronincrew.dev) inspired me to
 
 ## What it looks like
 
-These are Keel's own screens with made-up data, taken in December 2026. The Crew and Library screens are not on PyPI yet.
+These are Keel's own screens with made-up data, taken in December 2026.
 
 The first page shows what is in flight across four projects.
 
@@ -134,8 +134,6 @@ In the web page you type a job and choose how it is worked:
 | Fix | A worker makes a small change, then QA checks it |
 | Plan | A planner's design waits for your yes, then a worker and QA |
 | Design | As Plan, with a designer, for something you will look at |
-
-**Write** is newer than the Crew screenshot above, so the picture does not show it.
 
 A workspace can name its own command for checking or serving a project. Those commands travel with Git, so Keel shows each one and runs it only after you allow it on your computer.
 
