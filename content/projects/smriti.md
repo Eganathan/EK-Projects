@@ -14,7 +14,7 @@ flow:
   - "The next session, with any agent, starts by reading a short brief"
 ---
 
-I work with several AI agents on several projects. Each learns how I like things, and then forgets, or remembers it where the others cannot look. Smriti is my design for one small memory they all read. **Nothing is built yet:** this page is the specification of version 1.
+I work with several AI agents on several projects. Each learns how I like things, and then forgets, or remembers it where the others cannot look. Smriti is my design for one small memory they all read. **It is not released yet:** this page is the specification of version 1.
 
 *Smriti* (स्मृति) is Sanskrit for what is remembered.
 
@@ -84,7 +84,7 @@ All addresses start with `/api/v1/smriti` and take the key in the `X-API-Key` he
 
 Feedback is personal, so reading it is a separate permission that no key has unless the owner gives it.
 
-The same three everyday actions (brief, search, add) are also offered over [MCP](https://modelcontextprotocol.io/), the protocol many agent tools use to plug in new abilities, so they need no custom code.
+Next, the same three everyday actions (brief, search, add) are to be offered over [MCP](https://modelcontextprotocol.io/), the protocol many agent tools use to plug in new abilities, so they need no custom code.
 
 ### What the owner sees
 
