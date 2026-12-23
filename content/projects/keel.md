@@ -20,7 +20,7 @@ stack:
   - group: "People interface"
     items: ["CLI", "Local web page (standard library HTTP server, plain JavaScript)", "Telegram"]
   - group: "Quality"
-    items: ["pytest (1,100+ tests)", "ruff and mypy strict", "A browser check with Playwright"]
+    items: ["pytest (1,300+ tests)", "ruff and mypy strict", "A browser check with Playwright"]
 languages:
   - { name: "Python", bytes: 679139 }
   - { name: "JavaScript", bytes: 114902 }
@@ -82,6 +82,13 @@ It is not a hosted service, and it has no accounts. It is local first, one write
 
 ## Where it stands
 
-The alphas are on PyPI (0.1.0a7 on 14 December 2026). New in it: work recorded automatically when an agent stops, a much shorter tool list, the Controls page with local servers you can stop, and switches for actions and skills. Next: more Claude Code hooks, rules loaded at session start, and a way for Keel to offer to report its own errors as issues, with your consent.
+The alphas are on PyPI (0.1.0a8 on 23 December 2026). New in it:
+
+- **A crew.** `keel ask @project what to do` hands a job to that project's agent. The crew works one job per project, in parallel, asks you when it must, and cannot push.
+- **A guard.** Git hooks that enforce the owner's rules, such as no push without a yes, whichever tool or model is at work.
+- **[Smriti](/smriti/) in the briefing.** Your preferences, goals and to-dos reach every agent that reads it.
+- **Private workspaces.** Keep `.keel/` out of a public repository, and save and sync it with `keel save` and `keel sync`.
+
+Next: handing jobs to agents from the web page, and a stable release.
 
 Install it with `uv tool install --prerelease allow "keelhq[mcp]"`, then run `keel init --preset tracker` in a project and `keel agent-guide` to see what an agent sees.
