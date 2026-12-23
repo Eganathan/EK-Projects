@@ -21,7 +21,7 @@ flow:
 
 I work with several AI agents on several projects. Each learns how I like things, and then forgets, or remembers it where the others cannot look. Smriti is one small memory they all read. *Smriti* (स्मृति) is Sanskrit for what is remembered.
 
-**Version 1 shipped in [Sethu](/sethu/) 0.13.0.** To set it up and use it, follow [the Smriti guide](https://sethu.eknath.dev/guides/artifacts.html).
+**Version 1 shipped in [Sethu](/sethu/) 0.13.0, and 0.14.0 added MCP:** an app that connects is told the tools and when to save. To set it up and use it, follow [the Smriti guide](https://sethu.eknath.dev/guides/artifacts.html).
 
 ## How it fits together
 
@@ -65,8 +65,7 @@ Notes and finished items are deleted after 90 days. Git history still keeps them
 | Next | What it adds |
 |---|---|
 | Persona | My own website over Smriti for a phone and a desk: to-dos, goals and notes, signed in with my account only |
-| Keel connector | A project's session starts with the brief and ends by sending a summary |
-| MCP | The same actions as tools, so agents need no curl |
+| Project summaries from Keel | [Keel](/keel/) 0.1.0a8 already puts the brief in its briefing; next it sends each project's summary back |
 | Better notices | A message when an agent adds something, and due dates for to-dos |
 
 After those, I want to use it for a while and then plan a software factory on Keel, Smriti and Sethu.

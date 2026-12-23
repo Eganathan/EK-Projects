@@ -75,7 +75,7 @@ Sethu -> Your scripts: run
 
 ## The specification
 
-This describes version 0.13.0.
+This describes version 0.14.0.
 
 ### What each project has
 
