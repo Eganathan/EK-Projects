@@ -62,7 +62,7 @@ The first page shows what is in flight across four projects.
 
 A job is typed in one box. Typing `@` offers projects and your library, and the jobs below say which one needs you.
 
-![The Crew page: a job being typed, a menu offering projects, a skill and a spec, and four jobs that are waiting, working or done](/img/keel/crew-dark.png)
+![The Crew page: a job being typed, a menu offering projects, a skill, a spec and a resource, and four jobs that are waiting, working or done](/img/keel/crew-dark.png)
 
 Each job is one timeline, from what you asked to the commit it left.
 
@@ -85,7 +85,7 @@ Keel -> .keel folder: check, then write
 
 Early versions relied on instructions: the agent was told to record its work. In a small test it did not. Given an ordinary bug to fix, it recorded nothing in three runs out of three. A plain folder of notes did better.
 
-So Keel now does the recording. When Claude Code stops with changed files and nothing written down, a hook (a small script Claude Code runs at that moment) adds the todo and the changelog row. In the same test, a prototype of that hook recorded all three runs, with no extra work for the agent. `keel capture off` turns it off.
+So Keel now does the recording. When Claude Code stops with changed files and nothing written down, a hook (a small script Claude Code runs at that moment) adds the todo and the changelog row. `keel init-agent --write hooks` installs it. In the same test, a prototype of that hook recorded all three runs, with no extra work for the agent. `keel capture off` turns it off.
 
 The same idea shaped the rest: a shorter tool list, a quieter start to each session, and saved scripts that are ready at once. The cost is that a script the agent wrote can run before you have read it.
 
@@ -107,7 +107,7 @@ The test was small: one tiny project, two kinds of task, three runs each.
 
 ## The crew
 
-The **crew** is a set of agents that run without a window and work the jobs you give them. `keel ask @project what to do` queues a job. An agent commits on your computer, cannot push, and asks you only when it must. That much is in 0.1.0a8.
+The **crew** is a set of agents that run without a window and work the jobs you give them. `keel ask @web fix the login page` queues a job for the project `web`. An agent commits on your computer, cannot push, and asks you only when it must. That much is in 0.1.0a8.
 
 The rest of this section is **not on PyPI yet**. In the web page you type a job and choose how it is worked:
 
@@ -123,9 +123,10 @@ You watch each step, answer questions, approve or stop. **Try it** serves the fi
 
 You can name things with `@` in the job:
 
-- **`@project:name`** chooses the project.
+- **`@project:name`** chooses the project. Pick it from the list, or type it first.
 - **`@skill:name`** hands the job a skill, a note on how to do one kind of work.
 - **`@spec:name`** hands it a spec, a standard the work must meet.
+- **`@resource:name`** hands it a resource, something to read.
 
 Skills and specs live in your **library**, with resources to read. You write them there, or keep a copy of one published elsewhere. A kept copy changes only when you accept the new version.
 
