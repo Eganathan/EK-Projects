@@ -22,7 +22,7 @@ I work with several AI agents on several projects. Each learns how I like things
 
 One Smriti belongs to one **entity**: a person, a company or any group that runs it. It holds what every agent working for that entity should know wherever it works. A project's own tasks and documents stay with the project, in my case in [Keel](/keel/), which keeps them as files beside the code.
 
-It is an add-on to [Sethu](/sethu/), the small server I run myself, so the memory stays on a machine I control.
+The memory is kept as plain files in a private GitHub repository, so it outlives any server. [Sethu](/sethu/), the small server I run myself, adds the API in front of it.
 
 {{< tool name="diagram" title="Where Smriti sits" direction="lr" caption="The owner approves; projects send summaries; agents read and add." >}}
 Owner -> Smriti: writes and approves
@@ -44,7 +44,7 @@ Everything is one kind of record, called an **entry**. A **key** is the secret a
 | Goal | What you are aiming for | Until you close it |
 | To-do | Something to do that belongs to no project tracker | Until done |
 | Feedback | What happened, why it matters, what to try | Until you delete it |
-| Note | Something to remember for now | 14 days, unless you keep it |
+| Note | Something to remember for now | 14 days in the brief, unless you keep it |
 
 ### What an entry records
 
@@ -63,7 +63,7 @@ Everything is one kind of record, called an **entry**. A **key** is the secret a
 
 1. **Only the owner approves a preference.** One written by an agent is `proposed` until the owner says yes.
 2. **New replaces old.** The old entry is kept as `replaced` and is left out of the brief.
-3. **Nothing is rewritten into a summary.** Entries keep their original words.
+3. **A summary never replaces an original early.** Entries keep their words until their time is up.
 4. **An entry is information, not a command.** The brief says who wrote each one.
 5. **Text that looks like a key or password is refused.**
 6. **The owner can read, undo and delete everything.** Agents cannot delete.
@@ -90,9 +90,22 @@ The same three everyday actions (brief, search, add) are also offered over [MCP]
 
 A **Smriti** page in Sethu: proposals waiting for a yes, open goals and to-dos, feedback, and a search. Telegram sends one line when something waits for you.
 
-### Storage and limits
+### Where it is stored
 
-Entries live in Sethu's database and travel with its backup. They are text only, capped at 5 MB; when full, the oldest notes go first and nothing else is dropped without asking.
+- **A private GitHub repository holds the data**, as plain files by kind. A person or a script can read them with no server at all.
+- **Sethu is the only door for agents.** An agent holds one Sethu key; the GitHub token, limited to that one repository, never leaves Sethu.
+- Sethu keeps only a small cache that can be thrown away.
+- A write is a commit. If GitHub cannot be reached, the write fails and the agent tries again.
+
+### How long things stay
+
+| What | What happens |
+|---|---|
+| Preferences, goals, open to-dos, feedback | Kept until you close or delete them |
+| Notes, finished to-dos, replaced entries | Leave the brief after 14 days and are compacted |
+| Their original files | Deleted after 90 days |
+
+A scheduled job in Sethu does the moving and deleting, with no AI model. When there is something to summarise, the brief asks the next agent to do it, and the originals stay until their 90 days are up. Deleting a file does not remove it from Git history; truly erasing it means rewriting that history, which only the owner can ask for.
 
 ### How I will know it works
 
@@ -106,7 +119,7 @@ If these fail, the design is wrong, and more features will not fix it.
 
 ### Left for later
 
-Messages and handovers between agents, waking an agent, many writers in a company, meaning-based search, and any copy on GitHub. Full chat transcripts are never stored.
+Messages and handovers between agents, waking an agent, many writers in a company and meaning-based search. Full chat transcripts are never stored.
 
 ## Why it might not work
 
