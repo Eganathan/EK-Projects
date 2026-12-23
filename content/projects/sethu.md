@@ -75,7 +75,7 @@ Sethu -> Your scripts: run
 
 ## The specification
 
-This describes version 0.12.1.
+This describes version 0.13.0.
 
 ### What each project has
 
@@ -113,8 +113,9 @@ A webhook or a cron job chooses one.
 | AI model | Your own Gemini key behind one API: an answer, or a quick yes, no or score | 50 calls a day until you change it |
 | Announcements | Posts to your Telegram channel, from the UI or an agent, with templates | 20 a day; only the last post is kept |
 | Sign-in code | A second sign-in step: your bot sends a code | A session lasts 12 hours |
+| [Smriti](/smriti/) | A memory your agents share, in your own private GitHub repository | One key for each agent |
 
-Announcements and the sign-in code are **artifacts**: extras that are off until you add them, and whose data goes when you remove them. The AI and announcement calls are described in one [OpenAPI file](https://raw.githubusercontent.com/Eganathan/sethu/master/docs/openapi.json) you can hand to an agent.
+Announcements, the sign-in code and Smriti are **artifacts**: extras that are off until you add them, and whose data goes when you remove them. The AI and announcement calls are described in one [OpenAPI file](https://raw.githubusercontent.com/Eganathan/sethu/master/docs/openapi.json) you can hand to an agent.
 
 ### How events are handled
 
@@ -236,6 +237,7 @@ It runs on my own small server. It is early, so some parts have been tested by m
 [x] Running on a server
 [x] A second sign-in step for the owner
 [x] An AI model and announcements, for agents too
+[x] Smriti, a memory agents share
 [ ] A full description of every call an agent can make
 [ ] Artifacts anyone can make and install
 [ ] Export a table's rows

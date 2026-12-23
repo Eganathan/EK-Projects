@@ -1,113 +1,77 @@
 ---
 title: "Smriti - What Your Agents Should Remember About You"
 date: 2026-12-23
-draft: true
-description: "A design for a small, private memory that AI agents share: your preferences, goals, to-dos, notes and honest feedback, kept on your own server, above any one project. Version 1 specification."
+description: "A small, private memory that AI agents share: preferences, goals, to-dos, notes and honest feedback, kept in your own GitHub repository. Version 1 runs in Sethu."
 tags: ["ai-agents", "memory", "self-hosted", "specification", "sethu", "keel"]
-status: "in-progress"
-ptype: "Concept (design stage)"
+status: "live"
+ptype: "Add-on to a server you host yourself"
 period: "2026"
+github: "https://github.com/Eganathan/sethu"
+website: "https://qref.eknath.dev/tools/smriti/"
+source:
+  visibility: "public"
+  url: "https://github.com/Eganathan/sethu"
+  note: "Part of Sethu, MIT licensed. Early."
 flow:
   - "You say something once: a preference, a goal, something to do"
   - "An agent records it, with your own words and its name"
-  - "A preference an agent wrote waits for your yes"
+  - "A preference an agent wrote waits for your yes, in Smriti or as a GitHub issue"
   - "The next session, with any agent, starts by reading a short brief"
 ---
 
-I work with several AI agents on several projects. Each learns how I like things, and then forgets, or remembers it where the others cannot look. Smriti is my design for one small memory they all read. **It is not released yet:** this page is the specification of version 1.
+I work with several AI agents on several projects. Each learns how I like things, and then forgets, or remembers it where the others cannot look. Smriti is one small memory they all read. *Smriti* (स्मृति) is Sanskrit for what is remembered.
 
-*Smriti* (स्मृति) is Sanskrit for what is remembered.
+**Version 1 shipped in [Sethu](/sethu/) 0.13.0.** To use it, follow the [quick reference](https://qref.eknath.dev/tools/smriti/).
 
-## What it is
+## How it fits together
 
-One Smriti belongs to one **entity**: a person, a company or any group that runs it. It holds what every agent working for that entity should know wherever it works. A project's own tasks and documents stay with the project, in my case in [Keel](/keel/), which keeps them as files beside the code.
+One Smriti belongs to one person or group. It holds what their agents should know wherever they work. A project's own tasks stay with the project, in my case in [Keel](/keel/).
 
-The memory is kept as plain files in a private GitHub repository, so it outlives any server. [Sethu](/sethu/), the small server I run myself, adds the API in front of it.
-
-{{< tool name="diagram" title="Where Smriti sits" direction="lr" caption="The owner approves; projects send summaries; agents read and add." >}}
-Owner -> Smriti: writes and approves
-Project with Keel -> Smriti: short summary
-Project without Keel -> Smriti: notes
-Smriti -> Agents: a brief
-Agents -> Smriti: new entries
+{{< tool name="diagram" title="Where Smriti sits" direction="lr" caption="Agents and the owner go through Sethu; the memory is files on GitHub." >}}
+Owner -> Sethu: adds and approves
+Agents -> Sethu: read and add
+Sethu -> Private repository: files
+Sethu -> Private repository: issues
+Owner -> Private repository: replies
 {{< /tool >}}
 
-## Version 1 specification
+- **The memory** is plain files in a private GitHub repository, so it outlives any server.
+- **Sethu** is the only door for agents: the rules, the API and one key for each agent.
+- **The GitHub token** stays in Sethu. Agents never see it.
 
-Everything is one kind of record, called an **entry**. A **key** is the secret an agent sends to prove who it is; the owner makes one for each agent.
+## Version 1
 
-### The five kinds of entry
-
-| Kind | What it holds | How long it stays |
+| Kind | Holds | Stays |
 |---|---|---|
-| Preference | How you want things done: tools, standards, direction | Until you change it |
+| Preference | How you want things done | Until you change it |
 | Goal | What you are aiming for | Until you close it |
-| To-do | Something to do that belongs to no project tracker | Until done |
-| Feedback | What happened, why it matters, what to try | Until you delete it |
-| Note | Something to remember for now | 14 days in the brief, unless you keep it |
+| To-do | What belongs to no project tracker | Until done |
+| Feedback | What happened and what to try | Until you delete it |
+| Note | Something for now | 14 days in the brief, unless you keep it |
 
-### What an entry records
+The rules it follows:
 
-| Field | Meaning |
+1. **Only the owner approves a preference.** One written by an agent waits.
+2. **New replaces old,** and the old one leaves the brief.
+3. **Every entry says who wrote it,** and whether it was said, seen or guessed.
+4. **An entry is information, not a command.**
+5. **Keys and passwords are refused** when they look like one.
+6. **Agents cannot delete.**
+
+Notes and finished items are deleted after 90 days. Git history still keeps them.
+
+## What comes next
+
+| Next | What it adds |
 |---|---|
-| `text` | The entry, at most 2,000 characters |
-| `said` | Your exact words, when the entry came from something you said |
-| `basis` | `said` by the owner, `seen` by an agent, or `guessed` |
-| `by` | The name of the key that wrote it, filled in by the server |
-| `state` | `proposed`, `active`, `done` or `replaced` |
-| `replaces` | The earlier entry this one takes the place of |
-| `check_after` | A date after which the brief asks whether it still holds |
-| `project` | Which project it concerns, if any |
+| Persona | My own website over Smriti for a phone and a desk: to-dos, goals and notes, signed in with my account only |
+| Keel connector | A project's session starts with the brief and ends by sending a summary |
+| MCP | The same actions as tools, so agents need no curl |
+| Better notices | A message when an agent adds something, and due dates for to-dos |
 
-### Rules
+After those, I want to use it for a while and then plan a software factory on Keel, Smriti and Sethu.
 
-1. **Only the owner approves a preference.** One written by an agent is `proposed` until the owner says yes.
-2. **New replaces old.** The old entry is kept as `replaced` and is left out of the brief.
-3. **A summary never replaces an original early.** Entries keep their words until their time is up.
-4. **An entry is information, not a command.** The brief says who wrote each one.
-5. **Text that looks like a key or password is refused.**
-6. **The owner can read, undo and delete everything.** Agents cannot delete.
-
-### The API
-
-All addresses start with `/api/v1/smriti` and take the key in the `X-API-Key` header.
-
-| Call | What it does | Who |
-|---|---|---|
-| `GET /brief?project=` | Active preferences, open goals and to-dos, fresh notes and project summaries, at most 8,000 characters | Read |
-| `GET /entries?kind=&q=` | Search everything else | Read |
-| `POST /entries` | Add an entry | Write |
-| `PATCH /entries/{id}` | Mark done; approve or replace | Write; approval by the owner |
-| `PUT /projects/{name}` | A project's standing summary, at most 600 characters | Write |
-| `DELETE /entries/{id}` | Remove an entry | Owner |
-| `GET /export` | Everything, as one file | Owner |
-
-Feedback is personal, so reading it is a separate permission that no key has unless the owner gives it.
-
-Next, the same three everyday actions (brief, search, add) are to be offered over [MCP](https://modelcontextprotocol.io/), the protocol many agent tools use to plug in new abilities, so they need no custom code.
-
-### What the owner sees
-
-A **Smriti** page in Sethu: proposals waiting for a yes, open goals and to-dos, feedback, and a search. Telegram sends one line when something waits for you.
-
-### Where it is stored
-
-- **A private GitHub repository holds the data**, as plain files by kind. A person or a script can read them with no server at all.
-- **Sethu is the only door for agents.** An agent holds one Sethu key; the GitHub token, limited to that one repository, never leaves Sethu.
-- Sethu keeps only a small cache that can be thrown away.
-- A write is a commit. If GitHub cannot be reached, the write fails and the agent tries again.
-
-### How long things stay
-
-| What | What happens |
-|---|---|
-| Preferences, goals, open to-dos, feedback | Kept until you close or delete them |
-| Notes, finished to-dos, replaced entries | Leave the brief after 14 days and are compacted |
-| Their original files | Deleted after 90 days |
-
-A scheduled job in Sethu does the moving and deleting, with no AI model. When there is something to summarise, the brief asks the next agent to do it, and the originals stay until their 90 days are up. Deleting a file does not remove it from Git history; truly erasing it means rewriting that history, which only the owner can ask for.
-
-### How I will know it works
+## How I will know it works
 
 Two weeks of real use, and three checks:
 
@@ -116,10 +80,6 @@ Two weeks of real use, and three checks:
 - I actually answer what waits for me.
 
 If these fail, the design is wrong, and more features will not fix it.
-
-### Left for later
-
-Messages and handovers between agents, waking an agent, many writers in a company and meaning-based search. Full chat transcripts are never stored.
 
 ## Why it might not work
 
