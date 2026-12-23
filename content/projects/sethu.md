@@ -75,7 +75,7 @@ Sethu -> Your scripts: run
 
 ## The specification
 
-This describes version 0.11.0.
+This describes version 0.12.1.
 
 ### What each project has
 
@@ -88,6 +88,7 @@ A project keeps its own data, keys and history.
 | Webhooks | An address that accepts a sender's deliveries | Signature, secret header or secret address |
 | Cron jobs | Work on a schedule, in a chosen time zone | Five-field cron; a missed run is skipped or run once |
 | Keys | Access for your scripts and servers | One project only, with only the scopes you tick |
+| Sethu keys | Access for your agents and tools, in no project | The AI model and announcements only |
 | API page | Every address, field and error of the project's tables | Also downloads as Markdown and OpenAPI |
 
 Tables take these field types: text, integer, decimal, boolean, date, datetime, email, choice and json.
@@ -104,6 +105,16 @@ A webhook or a cron job chooses one.
 | Run a script | A script on the server runs, and can send what it printed |
 | Server status report | Cron only: disk, memory, events, traffic and last backup |
 | Check a page | Cron only: says when a page fails, is slow or lacks some text, and when it recovers |
+
+### Extras and agents
+
+| Part | What it does | Limits and rules |
+|---|---|---|
+| AI model | Your own Gemini key behind one API: an answer, or a quick yes, no or score | 50 calls a day until you change it |
+| Announcements | Posts to your Telegram channel, from the UI or an agent, with templates | 20 a day; only the last post is kept |
+| Sign-in code | A second sign-in step: your bot sends a code | A session lasts 12 hours |
+
+Announcements and the sign-in code are **artifacts**: extras that are off until you add them, and whose data goes when you remove them. The AI and announcement calls are described in one [OpenAPI file](https://raw.githubusercontent.com/Eganathan/sethu/master/docs/openapi.json) you can hand to an agent.
 
 ### How events are handled
 
@@ -154,7 +165,7 @@ A second domain can serve only the data, with shorter addresses such as `api.exa
 | | |
 |---|---|
 | Server | Linux, x86 or ARM; 1 GB of memory is plenty |
-| Memory | About 14 MB when idle and 23 MB after a burst of use, in my test; capped at 256 MB |
+| Memory | About 16 MB when idle in my test, and 60 MB while sending a 42 MB backup; capped at 256 MB |
 | Install | [One command](https://sethu.eknath.dev/guides/install.html): its own user, a systemd service |
 | Upgrade | The same command. It copies the data first and goes back if the new version does not start |
 | HTTPS | In front of it: your provider's proxy, Caddy or Cloudflare |
@@ -223,7 +234,10 @@ It runs on my own small server. It is early, so some parts have been tested by m
 [x] Backup and restore
 [x] Installer, releases and guide
 [x] Running on a server
-[ ] A second sign-in step for the owner
+[x] A second sign-in step for the owner
+[x] An AI model and announcements, for agents too
+[ ] A full description of every call an agent can make
+[ ] Artifacts anyone can make and install
 [ ] Export a table's rows
 [ ] Version 1.0, after some weeks of real use
 {{< /tool >}}
