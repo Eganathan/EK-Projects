@@ -101,6 +101,8 @@ The shared shell provides navigation, footer, accessible theme controls, `/` to 
 
 Build with Hugo and check home, `/projects/`, tag pages, and representative detail pages. Exercise combined search/status filters, no-results/reset, dark/light persistence, optional actions and thumbnails, mobile overflow, and responsive video embeds. Content and CSS edits do not imply a live deployment.
 
+`keel shot` has no network, so `tool` embeds appear as broken boxes: check those in a normal browser. It also crops widths under about 500 px; for a 390 px check, photograph (at width 500) a scratch page in the ignored `public/` folder that frames the local URL at 390 px.
+
 ## RSS feeds
 
 `/index.xml` contains all published entries; section feeds are available at `/<section>/index.xml`. Complete rendered content is included in `content:encoded`, with summaries retained for readers that prefer them. Set `services.rss.limit` to a positive item count to limit feeds; `-1` keeps all entries. RSS links are available in the footer and feed discovery metadata.

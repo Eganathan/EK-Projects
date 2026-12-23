@@ -42,7 +42,7 @@ flow:
   - "Claude Code can ping your phone on Telegram when it stops, and your reply continues the session"
 ---
 
-Every AI coding session started the same way: I had to explain again where things stood. I solved it once with a folder of Markdown files above my repositories (I wrote about [that experiment](https://md.eknath.dev/posts/software-development/ai-command-center-expriment/)). It worked, but the rules were only conventions. Nothing checked them. Keel turns those conventions into a tool that checks them.
+Every AI coding session started the same way: I had to explain again where things stood. In April 2026 I tried a folder of Markdown files above my repositories. It worked, but the rules were only conventions. Nothing checked them. Keel turns those conventions into a tool that checks them.
 
 ## What it is
 
@@ -52,9 +52,24 @@ You use Keel in two ways. A **web page** (`keel ui`) runs on your own computer. 
 
 The workspace itself never calls an AI model. It is the place an agent reads from, writes to and is held to.
 
+## How it got here
+
+Keel began as an experiment. In April 2026 I wrote about a [Command Center](https://md.eknath.dev/posts/software-development/ai-command-center-expriment/): one folder above all my repositories, so an agent did not need everything explained again. The first version did too much, and I cut it back to plain Markdown. What was left worked, but nothing checked the rules. [Keel](https://md.eknath.dev/posts/software-development/keel-from-folder-of-markdown-to-a-workspace-agents-can-trust/) is the version that does.
+
+{{< tool name="timeline" title="From a folder of notes to a crew" caption="The milestones. Every release is listed under Where it stands." >}}
+[x] 2026-04-26 | The Command Center experiment | One folder of notes above every repository
+[x] 2026-12-03 | Keel's first alpha | The same idea, with the rules checked
+[x] 2026-12-04 | My own Command Center moves to Keel | The old folder is retired
+[x] 2026-12-06 | The data format is frozen | Telegram arrives the same day
+[x] 2026-12-14 | Keel records finished work by itself | No reminder needed
+[x] 2026-12-23 | The first crew | Agents work the jobs you give them
+{{< /tool >}}
+
+Thanks to **Adit Lal**, whose [Ronin Crew](https://ronincrew.dev) inspired me to spend these holidays sharpening Keel further. Two ideas in Keel's crew come from there: a budget for the work, and a short list of reasons to stop and ask a person.
+
 ## What it looks like
 
-These are Keel's own screens with made-up data, from the current code. The Crew and Library screens are not on PyPI yet.
+These are Keel's own screens with made-up data, taken in December 2026. The Crew and Library screens are not on PyPI yet.
 
 The first page shows what is in flight across four projects.
 
@@ -115,9 +130,12 @@ The rest of this section is **not on PyPI yet**. In the web page you type a job 
 |---|---|
 | Auto | A project manager writes a brief, sizes the job and picks the team |
 | Question | A researcher reads and answers. Nothing changes |
+| Write | A writer drafts it in the project and you correct it. Nothing is published |
 | Fix | A worker makes a small change, then QA checks it |
 | Plan | A planner's design waits for your yes, then a worker and QA |
 | Design | As Plan, with a designer, for something you will look at |
+
+**Write** is newer than the Crew screenshot above, so the picture does not show it.
 
 You watch each step, answer questions, approve or stop. **Try it** serves the finished project on your computer. **Ship** checks the work and pushes it when you click. You can rate a job from 1 to 5, and your words go to that project's next jobs.
 
@@ -138,6 +156,7 @@ Planned, with no date: `@role:name` to pick a role for a job, and collections of
 |---|---|---|
 | One small file per item | Git shows each change, and nothing needs a server | One writer at a time |
 | Every change is checked first | An agent cannot quietly break the rules | A refused move needs a fix |
+| The workspace never calls a model | It works with any agent and stores no model key | The agent runs separately |
 | Record from a hook, not from instructions | Agents did not record when only told to | It works through Claude Code's hooks |
 | Agents cannot delete or push | A mistake stays recoverable | You do those steps yourself |
 | A script the agent saves is ready at once | No trip to another terminal | It can run before you have read it |
@@ -162,6 +181,6 @@ Keel is an alpha. Each alpha is on [PyPI](https://pypi.org/project/keelhq/):
 | 0.1.0a7 | 14 Dec 2026 | The Controls page, automatic recording and the short tool list |
 | 0.1.0a8 | 23 Dec 2026 | The first crew, the guard, Smriti in the briefing, private workspaces and `keel usage` |
 
-Since then, and not on PyPI yet: the crew as a team, the Crew and Library pages, `@` names, Try it and Ship, `keel shot` to photograph a local page, `keel compact` to archive old items, and a faster web page. There is no date for the next alpha or a stable release.
+Since then, and not on PyPI yet: the crew as a team, the Crew and Library pages, a writer for articles and documents, `@` names, Try it and Ship, `keel shot` to photograph a local page, `keel compact` to archive old items, and a faster web page. There is no date for the next alpha or a stable release.
 
 Install it with `uv tool install --prerelease allow "keelhq[mcp]"`. Then run `keel init --preset tracker` in a project, and `keel agent-guide` to see what an agent sees.
