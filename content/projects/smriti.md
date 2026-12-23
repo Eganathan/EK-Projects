@@ -7,7 +7,7 @@ status: "live"
 ptype: "Add-on to a server you host yourself"
 period: "2026"
 github: "https://github.com/Eganathan/sethu"
-website: "https://qref.eknath.dev/tools/smriti/"
+website: "https://sethu.eknath.dev/guides/artifacts.html"
 source:
   visibility: "public"
   url: "https://github.com/Eganathan/sethu"
@@ -21,7 +21,7 @@ flow:
 
 I work with several AI agents on several projects. Each learns how I like things, and then forgets, or remembers it where the others cannot look. Smriti is one small memory they all read. *Smriti* (स्मृति) is Sanskrit for what is remembered.
 
-**Version 1 shipped in [Sethu](/sethu/) 0.13.0.** To use it, follow the [quick reference](https://qref.eknath.dev/tools/smriti/).
+**Version 1 shipped in [Sethu](/sethu/) 0.13.0.** To set it up and use it, follow [the Smriti guide](https://sethu.eknath.dev/guides/artifacts.html).
 
 ## How it fits together
 
