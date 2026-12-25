@@ -21,7 +21,7 @@ stack:
   - group: "People interface"
     items: ["CLI", "Local web page (standard library HTTP server, plain JavaScript)", "Telegram"]
   - group: "Quality"
-    items: ["pytest (1,400+ tests)", "ruff and mypy strict", "A browser check with Playwright"]
+    items: ["pytest (1,800+ tests)", "ruff and mypy strict", "A browser check with Playwright"]
 languages:
   - { name: "Python" }
   - { name: "JavaScript" }
@@ -63,6 +63,7 @@ Keel began as an experiment. In April 2026 I wrote about a [Command Center](http
 [x] 2026-12-06 | The data format is frozen | Telegram arrives the same day
 [x] 2026-12-14 | Keel records finished work by itself | No reminder needed
 [x] 2026-12-23 | The first crew | Agents work the jobs you give them
+[x] 2026-12-25 | GitHub, add-ons and your phone | One page for issues, reviews and jobs, wherever you are
 {{< /tool >}}
 
 Thanks to **Adit Lal**, whose [Ronin Crew](https://ronincrew.dev) inspired me to spend these holidays sharpening Keel further. Two ideas in Keel's crew come from there: a budget for the work, and a short list of reasons to stop and ask a person.
@@ -71,21 +72,21 @@ Thanks to **Adit Lal**, whose [Ronin Crew](https://ronincrew.dev) inspired me to
 
 These are Keel's own screens with made-up data, taken in December 2026.
 
-The first page shows what is in flight across four projects.
+The first page answers one question first: what needs you. Each line has the button to deal with it.
 
-![Keel's Home page for a demo company: counts of projects and work in flight, the changelog, the backlog and a table of four projects](/img/keel/home-dark.png)
+![Keel's Home page for a demo company: a question to answer, a plan to approve, a finished job to accept, then the agent at work and the todos in progress](/img/keel/home-dark.png)
 
 A job is typed in one box. Typing `@` offers projects and your library, and the jobs below say which one needs you.
 
-![The Crew page: a job being typed, a menu offering projects, a skill, a spec and a resource, and four jobs that are waiting, working or done](/img/keel/crew-dark.png)
+![The Crew page: a box for a job, one job at work, two that need an answer or an approval, and one to check](/img/keel/crew-dark.png)
 
-Each job is one timeline, from what you asked to the commit it left.
+Each job is one timeline, from what you asked to what you got.
 
-![One job's page: the planner's turn, your approval, the worker and QA turns, a commit that is not pushed, and Accept and Ship buttons](/img/keel/crew-job-dark.png)
+![One job's page: what was asked, the worker's turn, the QA turn, a rating and an Accept button](/img/keel/crew-job-dark.png)
 
 Saved scripts run from a page, with no agent.
 
-![The Controls page: a preview server running with a Stop button, and two saved actions](/img/keel/controls-dark.png)
+![The Actions page: a preview server running with a Stop button, and two saved actions](/img/keel/controls-dark.png)
 
 ## How it fits together
 
@@ -112,8 +113,14 @@ The test was small: one tiny project, two kinds of task, three runs each.
 - **A briefing.** At the start of a session the agent gets what is in flight, inside a limit on how much text it reads.
 - **A short tool list.** There are 45 tools. An agent is shown 14 everyday ones, plus `use_tool` to reach the rest.
 - **Actions.** A repeated chore becomes a Markdown file and a script. One your agent saves is ready at once. One added or edited by hand waits until you approve those exact files.
-- **Controls.** A page, and `keel run`, start a saved action or a local server, show what is running and stop it. What you switch off, an agent cannot switch back on.
+- **An actions page.** It, and `keel run`, start a saved action or a local server, show what is running and stop it. What you switch off, an agent cannot switch back on.
 - **Listeners.** An action can watch for an event, such as a move, and warn about it or block it.
+- **Add-ons.** A small program connects Keel to another service. GitHub, Discord, Smriti and Sabha come with Keel, and [the add-ons guide](https://github.com/Eganathan/keel/blob/main/docs/addons.md) shows how to write your own. Each is off until you switch it on, and runs only the files you allowed.
+- **Issues and pull requests.** With the GitHub add-on, open issues and pull requests sit beside your todos. You can start a job from an issue. **Review** has an agent that only reads write a report on a pull request.
+- **Chat.** One conversation about all your projects. It reads and changes nothing. A change it proposes is a card, and only your click makes a job of it.
+- **Numbers.** What the crew costs by role and by job, and how often it fails or asks. **Compare a job** has agents redo a finished job in two or more ways, and the job's own tests say which got it right.
+- **Your phone.** The same page opens on a phone through a private network such as Tailscale. You add the phone once with a QR code. Secrets, add-ons, shipping and merging stay at the computer.
+- **Hooks.** An approved action can run on an event, such as Claude Code stopping or an item moving.
 - **Telegram for Claude Code.** After `keel extensions add telegram`, your phone gets a message when Claude Code stops, needs permission or fails. Reply to continue the same session. Each project can have its own topic in a group.
 - **Guard.** `keel guard install` adds git hooks, small scripts git runs on a commit or push. They refuse an AI attribution line, an unlisted author email, a new branch and a push you have not approved. They stop mistakes, not a deliberate attacker.
 - **Private workspaces.** `keel private` keeps `.keel/` out of a public repository. `keel save` and `keel sync` move it between machines with plain git.
@@ -136,6 +143,8 @@ In the web page you type a job and choose how it is worked:
 | Design | As Plan, with a designer, for something you will look at |
 
 A workspace can name its own command for checking or serving a project. Those commands travel with Git, so Keel shows each one and runs it only after you allow it on your computer.
+
+The crew also notices what a project is built for, such as Android, iOS or the web. It gives its agents that platform's spec and suggests the check to run. A plan lists the commands its work needs, so one click approves the plan and allows them.
 
 You watch each step, answer questions, approve or stop. **Try it** serves the finished project on your computer. **Ship** checks the work and pushes it when you click. You can rate a job from 1 to 5, and your words go to that project's next jobs.
 
@@ -181,7 +190,8 @@ Keel is an alpha. Each alpha is on [PyPI](https://pypi.org/project/keelhq/):
 | 0.1.0a7 | 14 Dec 2026 | The Controls page, automatic recording and the short tool list |
 | 0.1.0a8 | 23 Dec 2026 | The first crew, the guard, Smriti in the briefing, private workspaces and `keel usage` |
 | 0.1.0a9 | 23 Dec 2026 | The crew as a team, the Crew and Library pages, a writer, `@` names, Try it and Ship, `keel compact` and `keel shot`, a faster web page and four security fixes |
+| 0.1.0a11 | 25 Dec 2026 | A new Home, add-ons, GitHub issues and pull requests, Chat, Numbers, the web page on your phone, hooks, permissions with one click and settings on one page |
 
-There is no date for the next alpha or a stable release.
+There was no 0.1.0a10. There is no date for the next alpha or a stable release.
 
 Install it with `uv tool install --prerelease allow "keelhq[mcp]"`. Then run `keel init --preset tracker` in a project, and `keel agent-guide` to see what an agent sees.
