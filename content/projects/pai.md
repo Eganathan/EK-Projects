@@ -39,9 +39,7 @@ flow:
 | Ports | The port, the program and the folder it runs in, with a way to open or stop it |
 | Page | The same three in your browser, on your own machine only |
 
-## Coming in the next release
-
-These are built and wait for a release after 0.2.0:
+## New in 0.3.0
 
 - **Actions as buttons.** On the page each action is a button, with its output below it.
 - **Parts that change.** Write `{{name}}` in an action and pai asks for it. What you type is treated as text, never as shell code.
