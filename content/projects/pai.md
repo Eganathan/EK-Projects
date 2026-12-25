@@ -28,7 +28,7 @@ flow:
   - "pai ui opens all of it in your browser"
 ---
 
-*Pai* (பை) is Tamil for "bag". My tokens were spread over shell files, my commands over notes, and I kept looking up how to find what was using port 3000. pai is one small program for these.
+*Pai* (பை) is Tamil for "bag". It puts three everyday things in one small program: the variables your tools need, the commands you run often, and what is using your ports.
 
 ## What it does
 
