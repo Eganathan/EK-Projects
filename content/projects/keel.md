@@ -192,6 +192,7 @@ Keel is an alpha. Each alpha is on [PyPI](https://pypi.org/project/keelhq/):
 | 0.1.0a8 | 23 Dec 2026 | The first crew, the guard, Smriti in the briefing, private workspaces and `keel usage` |
 | 0.1.0a9 | 23 Dec 2026 | The crew as a team, the Crew and Library pages, a writer, `@` names, Try it and Ship, `keel compact` and `keel shot`, a faster web page and four security fixes |
 | 0.1.0a11 | 25 Dec 2026 | A new Home, add-ons, GitHub issues and pull requests, Chat, Numbers, the web page on your phone, hooks, permissions with one click and settings on one page |
+| 0.1.0a12 | 25 Dec 2026 | One goal split into many jobs, a Home that greets you and shows the week's cost, and a phone set-up that checks what is there |
 
 There was no 0.1.0a10. There is no date for the next alpha or a stable release.
 
