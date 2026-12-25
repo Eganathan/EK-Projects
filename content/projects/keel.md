@@ -72,9 +72,9 @@ Thanks to **Adit Lal**, whose [Ronin Crew](https://ronincrew.dev) inspired me to
 
 These are Keel's own screens with made-up data, taken in December 2026.
 
-The first page answers one question first: what needs you. Each line has the button to deal with it.
+The first page answers one question first: what needs you. Each line has the button to deal with it. Above it is what the agents cost this week. When today costs far more than a usual day, a line names the job behind it.
 
-![Keel's Home page for a demo company: a question to answer, a plan to approve, a finished job to accept, then the agent at work and the todos in progress](/img/keel/home-dark.png)
+![Keel's Home page for a demo company: a greeting, counts, the week's cost with a note about an expensive day, a question to answer, a plan to approve, a finished job to accept, then the agent at work and the todos in progress](/img/keel/home-dark.png)
 
 A job is typed in one box. Typing `@` offers projects and your library, and the jobs below say which one needs you.
 
@@ -118,8 +118,9 @@ The test was small: one tiny project, two kinds of task, three runs each.
 - **Add-ons.** A small program connects Keel to another service. GitHub, Discord, Smriti and Sabha come with Keel, and [the add-ons guide](https://github.com/Eganathan/keel/blob/main/docs/addons.md) shows how to write your own. Each is off until you switch it on, and runs only the files you allowed.
 - **Issues and pull requests.** With the GitHub add-on, open issues and pull requests sit beside your todos. You can start a job from an issue. **Review** has an agent that only reads write a report on a pull request.
 - **Chat.** One conversation about all your projects. It reads and changes nothing. A change it proposes is a card, and only your click makes a job of it.
+- **One goal, many tasks.** You say what you want to reach. An agent splits it into jobs, you approve the plan once, and they run in order, across projects if needed. Another agent then compares the result with your goal.
 - **Numbers.** What the crew costs by role and by job, and how often it fails or asks. **Compare a job** has agents redo a finished job in two or more ways, and the job's own tests say which got it right.
-- **Your phone.** The same page opens on a phone through a private network such as Tailscale. You add the phone once with a QR code. Secrets, add-ons, shipping and merging stay at the computer.
+- **Your phone.** The same page opens on a phone through a private network such as Tailscale. The set-up looks at what is installed and shows only the next step. You add the phone once with a QR code. Secrets, add-ons, shipping and merging stay at the computer.
 - **Hooks.** An approved action can run on an event, such as Claude Code stopping or an item moving.
 - **Telegram for Claude Code.** After `keel extensions add telegram`, your phone gets a message when Claude Code stops, needs permission or fails. Reply to continue the same session. Each project can have its own topic in a group.
 - **Guard.** `keel guard install` adds git hooks, small scripts git runs on a commit or push. They refuse an AI attribution line, an unlisted author email, a new branch and a push you have not approved. They stop mistakes, not a deliberate attacker.
@@ -193,5 +194,11 @@ Keel is an alpha. Each alpha is on [PyPI](https://pypi.org/project/keelhq/):
 | 0.1.0a11 | 25 Dec 2026 | A new Home, add-ons, GitHub issues and pull requests, Chat, Numbers, the web page on your phone, hooks, permissions with one click and settings on one page |
 
 There was no 0.1.0a10. There is no date for the next alpha or a stable release.
+
+Coming next, with no dates:
+
+- **Other models.** An add-on for Gemini, OpenAI, DeepSeek and others, small enough for my other projects to use too.
+- **A crew on more than Claude.** One role tried on another model first, and compared with Claude on finished jobs.
+- **The way to stable.** A few people who set Keel up from the docs alone, a security review by someone who did not write it, then fixes only.
 
 Install it with `uv tool install --prerelease allow "keelhq[mcp]"`. Then run `keel init --preset tracker` in a project, and `keel agent-guide` to see what an agent sees.
